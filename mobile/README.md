@@ -1,0 +1,83 @@
+# ConstructX — App móvil (Flutter)
+
+App para Android, iOS y web con **todos los roles**: cliente (tienda, carrito, pedidos), residente de obra, bodeguero y administrador. Usa el **mismo backend** que la web (API REST + Socket.io), así que web y app siempre están sincronizadas.
+
+| Qué | Cómo |
+|-----|------|
+| Lenguaje | Dart 3 / Flutter 3.50 (Material 3 vía `material_ui`) |
+| Estado | `provider` + `ChangeNotifier` (auth, carrito, sincronización, socket, tema) |
+| Navegación | `go_router` con permisos por rol (`lib/app/router.dart`) |
+| Tiempo real | `socket_io_client` con el JWT de la sesión |
+| Sin señal | Cola offline con UUID → `POST /api/sync` (`lib/core/services/sync_service.dart`) |
+| Almacenamiento local | `shared_preferences` (sesión, carrito, cola, caché de la obra) |
+
+## Requisitos
+
+- Flutter 3.50 o superior (`flutter --version`).
+- El backend corriendo (`cd backend && npm start`).
+
+## Correr la app
+
+```bash
+cd mobile
+flutter pub get
+```
+
+| Dónde | Comando | Backend que usa |
+|-------|---------|-----------------|
+| Emulador Android | `flutter run` | `http://10.0.2.2:3000` (tu computadora vista desde el emulador) |
+| Simulador iOS / escritorio | `flutter run` | `http://localhost:3000` |
+| Navegador (Chrome) | `flutter run -d chrome` | `http://localhost:3000` |
+| **Teléfono físico** | `flutter run --dart-define=API_URL=http://<IP-de-tu-PC>:3000` | Tu PC en la misma red Wi-Fi |
+
+> Para un teléfono físico: tu computadora y el teléfono deben estar en la misma red, y usa la IP local de tu PC (p. ej. `192.168.1.50`). Las compilaciones de prueba (debug/profile) ya permiten HTTP; para publicar en tienda usa un backend con HTTPS.
+
+Cuentas de prueba (contraseña `ConstructX123!`): `cliente@`, `admin@`, `bodega@`, `residente@constructx.mx`. En la pantalla de acceso hay botones que llenan cada cuenta.
+
+## Pruebas
+
+```bash
+flutter analyze                 # análisis estático (debe decir "No issues found!")
+flutter test                    # 36 unitarias + 8 de pantallas (sin backend)
+tool/test_integracion.sh        # 8 de integración contra el BACKEND REAL (BD temporal)
+```
+
+| Archivo | Qué prueba |
+|---------|-----------|
+| `test/unit/reglas_test.dart` | Flete, regla de merma (Consumo% > Avance% + 5), estados, validaciones, formato MXN |
+| `test/unit/modelos_test.dart` | Lectura de las respuestas reales del backend |
+| `test/unit/carrito_test.dart` | Carrito: agrupar, límite de stock, persistencia, vaciado |
+| `test/unit/sesion_sync_test.dart` | Login, 401, **carrito en cero al cerrar sesión**, cola offline por usuario |
+| `test/unit/router_test.dart` | Qué puede abrir cada rol |
+| `test/widget/app_test.dart` | La app completa en tamaño teléfono: tienda, carrito, login, pestañas por rol, pedido, modo sin señal |
+| `test/integracion/backend_real_test.dart` | Con el backend real: roles (403), pedido en vivo por Socket.io, despacho con chofer, sin stock (409), sincronización offline sin duplicados, solicitudes de obra, admin |
+
+## Estructura
+
+```
+lib/
+├── main.dart                 # arranque
+├── app/                      # app.dart (dependencias, notificaciones en vivo), router.dart (roles), shells.dart (navegación)
+├── core/
+│   ├── api/                  # ApiClient (JWT, errores) y ConstructxApi (todos los endpoints)
+│   ├── models/               # modelos que corresponden a las respuestas del backend
+│   ├── logic/reglas.dart     # reglas puras: flete, merma (vista previa), estados, formatos
+│   ├── services/             # auth, carrito, socket, sync (offline), tema, almacén local
+│   ├── theme/                # paleta ConstructX (light / dark matte)
+│   └── data/                 # datos de la empresa, fotos y preguntas frecuentes
+└── features/
+    ├── tienda/               # inicio, catálogo, producto, carrito, cuenta, nosotros, FAQ, contacto
+    ├── auth/                 # acceso y registro
+    ├── cliente/              # detalle de pedido y perfil
+    ├── residente/            # reporte de campo (funciona sin señal) y solicitudes
+    ├── bodega/               # fletes (despacho con chofer) e inventario
+    ├── admin/                # dashboard, reportes, gestión, productos, usuarios, mensajes
+    └── comun/                # widgets compartidos y cuenta del personal
+```
+
+## Reglas importantes
+
+- El **backend es la fuente de verdad**: precios, stock, flete y la regla de merma se calculan allá. La app muestra vistas previas (`core/logic/reglas.dart`) y el servidor confirma.
+- Todo pedido y movimiento lleva un **UUID generado en la app**: reintentar (o sincronizar dos veces) nunca duplica nada.
+- La cola sin conexión es **por usuario**: lo que un residente guardó sin señal no se envía con la sesión de otra persona.
+- Al **cerrar sesión** se borran token, usuario y carrito del teléfono.

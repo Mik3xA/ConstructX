@@ -37,6 +37,15 @@ constructx/
 │   ├── angular.json
 │   └── package.json
 │
+├── mobile/                   # App Flutter (Android, iOS y web) con todos los roles
+│   ├── lib/
+│   │   ├── app/              # Arranque, rutas con permisos por rol, navegación adaptable
+│   │   ├── core/             # api/, models/, logic/ (reglas puras), services/ (auth, carrito, socket, sync offline), theme/, data/
+│   │   └── features/         # tienda/, auth/, cliente/, residente/, bodega/, admin/, comun/
+│   ├── test/                 # unit/, widget/ (app completa con backend simulado), integracion/ (backend real)
+│   ├── tool/test_integracion.sh
+│   └── pubspec.yaml
+│
 ├── e2e/                      # Pruebas end-to-end con Playwright (levantan backend + frontend)
 │
 ├── docs/                     # Documentación del sistema

@@ -14,7 +14,8 @@
  */
 const { Server } = require('socket.io');
 const jwt = require('jsonwebtoken');
-const { JWT_SECRET, CORS_ORIGIN } = require('../config/env');
+const { JWT_SECRET } = require('../config/env');
+const { origenPermitido } = require('../config/cors');
 
 let io = null;
 
@@ -26,7 +27,7 @@ const SALAS = Object.freeze({
 
 function iniciar(httpServer) {
   io = new Server(httpServer, {
-    cors: { origin: CORS_ORIGIN.split(',').map((o) => o.trim()) },
+    cors: { origin: origenPermitido },
   });
 
   // Middleware de autenticación: misma verificación JWT que la API REST.

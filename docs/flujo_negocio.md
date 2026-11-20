@@ -108,8 +108,9 @@ Cada material tiene `stock_minimo`. Si `stock_actual <= stock_minimo`, aparece c
 
 La raíz (`/`) es la tienda: cualquiera navega el catálogo y arma su carrito. Al confirmar, el carrito pide **crear cuenta o ingresar** y regresa al carrito con los productos intactos. El público ve `disponibilidad` (no la cifra exacta de inventario); el cliente con sesión obtiene la cotización oficial del servidor.
 
-## 10. Sincronización Offline-First (futuro Flutter)
+## 10. Sincronización Offline-First (app Flutter)
 
+- La app Flutter (`mobile/`) guarda en el teléfono lo que se registra sin señal (consumos y avance del residente, pedidos del cliente) y lo envía solo al reconectar. La cola está etiquetada por usuario.
 - Todo `movimiento` se identifica por un **UUIDv4 generado en el cliente**. Reenviar el mismo UUID es idempotente: el servidor no lo vuelve a aplicar sobre el stock.
 - Todas las tablas tienen `created_at` / `updated_at` (ISO-8601 UTC) para que el cliente pida "cambios desde `last_sync`".
 - `POST /api/sync` acepta un lote de movimientos, actualizaciones de avance y pedidos de flete (clientes), y devuelve los cambios del servidor posteriores a `last_sync` junto con un nuevo `server_time`.

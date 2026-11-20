@@ -31,6 +31,15 @@ Cualquier IA que lea este repositorio **debe acatar estrictamente** las siguient
 - Crear componentes reutilizables en `shared/` y vistas en `features/`.
 - Mantener un diseño de **página web** (scroll natural del documento, contenido con ancho máximo), moderno y cálido, con bordes sutiles. Debe adaptarse a pantallas chicas, pero **sin** patrones de app móvil (barra de navegación inferior, contenedores con scroll propio).
 
+### App móvil (Flutter, carpeta `mobile/`)
+- Usar **Flutter 3.50+ / Dart 3** con `package:material_ui/material_ui.dart` (no `flutter/material.dart`, que está obsoleto).
+- Consumir **la misma API y Socket.io** que la web a través de `core/api/constructx_api.dart`; nunca construir URLs a mano en pantallas.
+- Estado con `provider` + `ChangeNotifier` en `core/services/`; navegación con `go_router` y permisos en `app/router.dart` (deben coincidir con `verifyRole` del backend).
+- Generar el **UUID en la app** para pedidos y movimientos, y usar `SyncService.enviarOEncolar` para lo que deba funcionar sin señal.
+- Colores solo desde `core/theme/` (paleta ConstructX); nada de negro puro.
+- Reglas puras en `core/logic/reglas.dart` con pruebas en `test/unit/`.
+- Antes de entregar: `flutter analyze` sin issues y `flutter test` en verde; si cambia la API, también `tool/test_integracion.sh`.
+
 ### Documentación
 - Actualizar `docs/*.md` cuando cambie el esquema, un endpoint, un evento o el flujo.
 
@@ -41,7 +50,7 @@ Cualquier IA que lea este repositorio **debe acatar estrictamente** las siguient
 ### Lenguajes y stack
 - **PROHIBIDO** usar Python, Java, PHP, Go, C# u otro lenguaje en el backend.
 - **PROHIBIDO** cambiar de SQLite a otra base (Postgres, MySQL, Mongo) sin autorización humana.
-- **NO** generar código Flutter / Dart en esta etapa (solo diseñar la API compatible).
+- **NO** escribir código Dart/Flutter fuera de `mobile/`, ni otro framework móvil (React Native, Kotlin, Swift nativo) sin autorización humana.
 - **NO** introducir TypeScript en el backend ni mezclar ES Modules con CommonJS.
 
 ### Datos y seguridad
@@ -67,6 +76,13 @@ Cualquier IA que lea este repositorio **debe acatar estrictamente** las siguient
 - **NO** usar negro puro `#000000` en ningún modo. El modo oscuro es **matte** (`#121212` / `#1E1E1E`).
 - **NO** usar NgRx / Akita / otras librerías de estado; usar `BehaviorSubject`.
 - **NO** confiar en cálculos del frontend (carrito, desviación): son vista previa; el backend es la fuente de verdad.
+
+### App móvil
+- **NO** reimplementar en la app reglas que decide el servidor (stock, precios, flete definitivo, alerta de merma): solo vistas previas.
+- **NO** guardar inventario "propio" en el teléfono ni descontar stock localmente.
+- **NO** enviar la cola sin conexión de un usuario con la sesión de otro (la cola va etiquetada por usuario).
+- **NO** dejar datos de la sesión al cerrar sesión: token, usuario y carrito se borran.
+- **NO** usar `SnackBar` con acción sin `persist: false` (en Material 3 se quedaría fijo tapando la pantalla).
 
 ---
 

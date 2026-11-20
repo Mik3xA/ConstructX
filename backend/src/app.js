@@ -1,12 +1,12 @@
 const express = require('express');
 const cors = require('cors');
-const { CORS_ORIGIN } = require('./config/env');
+const { origenPermitido } = require('./config/cors');
 const { notFound, errorHandler } = require('./middlewares/error.middleware');
 
 const app = express();
 
 app.disable('x-powered-by');
-app.use(cors({ origin: CORS_ORIGIN.split(',').map((o) => o.trim()) }));
+app.use(cors({ origin: origenPermitido }));
 app.use(express.json({ limit: '2mb' }));
 
 // Salud (sin datos sensibles)

@@ -11,4 +11,4 @@ Reglas intocables:
 - `Consumo_Real% > Avance_Obra% + 5%` ⇒ alerta naranja (`backend/src/servicios/alertas.service.js`).
 - Pedido de flete = verificar stock + descontar inventario + crear pedido/detalles/movimientos en UNA transacción (`backend/src/servicios/pedidos.service.js`).
 
-Antes de entregar cambios: `cd backend && npm test` y `cd frontend && npx ng build` deben pasar.
+Antes de entregar cambios: `cd backend && npm test`, `cd frontend && npx ng build` y, si tocas la app, `cd mobile && flutter analyze && flutter test` deben pasar.

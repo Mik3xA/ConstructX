@@ -13,7 +13,7 @@ Plataforma integral para materiales de construcción:
 | Backend | Node.js + Express (CommonJS), SQLite (`better-sqlite3`), JWT + bcrypt, Socket.io, Nodemailer |
 | Frontend | Angular 19 (standalone), SCSS con variables CSS, RxJS `BehaviorSubject`, socket.io-client |
 | Pruebas | `node:test` (backend) · Playwright (end-to-end) |
-| Móvil (futuro) | Flutter offline-first vía `POST /api/sync` (UUIDv4 + timestamps) |
+| App móvil | **Flutter** (Android, iOS y web) en `mobile/`: todos los roles, tiempo real y modo sin señal vía `POST /api/sync` |
 
 ## Inicio rápido
 
@@ -50,6 +50,18 @@ Los clientes nuevos se registran con **Crear cuenta** (o desde el carrito al con
 
 👉 **Guía para demostrar todo paso a paso:** [`docs/tour_pruebas.md`](docs/tour_pruebas.md)
 
+## App móvil (Flutter)
+
+La carpeta [`mobile/`](mobile/README.md) tiene la app con **los cuatro roles** y la misma lógica que la web, conectada al mismo backend:
+
+```bash
+cd mobile
+flutter pub get
+flutter run            # emulador Android (usa http://10.0.2.2:3000) o -d chrome
+```
+
+Para un teléfono físico: `flutter run --dart-define=API_URL=http://<IP-de-tu-PC>:3000`. Detalles y pruebas en [`mobile/README.md`](mobile/README.md).
+
 ## Correos (recibos)
 
 Sin configurar SMTP, los recibos **no se envían**: se guardan como HTML en `backend/correos/recibo-<folio>.html` para que los abras en el navegador. Para enviarlos de verdad, llena en `backend/.env`:
@@ -63,6 +75,14 @@ MAIL_FROM=ConstructX <ventas@tu-dominio.mx>
 ```
 
 ## Pruebas
+
+```bash
+# App Flutter: análisis + 44 pruebas (unitarias y de pantallas) + 8 de integración con el backend real
+cd mobile
+flutter analyze
+flutter test
+tool/test_integracion.sh
+```
 
 ```bash
 # Backend: API, RBAC, motor de pedidos, sockets, email y auditor
