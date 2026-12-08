@@ -62,7 +62,9 @@ flutter run            # emulador Android (usa http://10.0.2.2:3000) o -d chrome
 
 Para un teléfono físico: `flutter run --dart-define=API_URL=http://<IP-de-tu-PC>:3000`. Detalles y pruebas en [`mobile/README.md`](mobile/README.md).
 
-👉 **Tutorial completo de la app, con los datos a capturar en cada paso:** [`docs/tutorial_app.md`](docs/tutorial_app.md)
+👉 **Guía fácil para cualquier persona (misiones paso a paso, qué escribir en cada campo):** [`docs/guia_usuario.md`](docs/guia_usuario.md)
+
+👉 **Tutorial técnico de la app:** [`docs/tutorial_app.md`](docs/tutorial_app.md)
 
 ## Correos (recibos)
 
@@ -119,6 +121,7 @@ npm test
 - [`docs/flujo_negocio.md`](docs/flujo_negocio.md) — ciclo de materiales, pedidos de flete y auditor
 - [`docs/api.md`](docs/api.md) — endpoints REST y eventos de Socket.io
 - [`docs/tour_pruebas.md`](docs/tour_pruebas.md) — tour de pruebas paso a paso (página web)
+- [`docs/guia_usuario.md`](docs/guia_usuario.md) — guía fácil para todas las edades (misiones con los datos a escribir)
 - [`docs/tutorial_app.md`](docs/tutorial_app.md) — tutorial completo de la app Flutter con datos de prueba
 
 ## Fotografías

@@ -13,7 +13,7 @@ App para Android, iOS y web con **todos los roles**: cliente (tienda, carrito, p
 
 ## Requisitos
 
-- Flutter 3.50 o superior (`flutter --version`).
+- Flutter 3.50 o superior (`flutter --version`). Si tienes una versión anterior, `flutter pub get` dice *"requires SDK version ^3.14.0"*: corre `flutter upgrade`.
 - El backend corriendo (`cd backend && npm start`).
 
 ## Correr la app

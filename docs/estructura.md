@@ -54,6 +54,7 @@ constructx/
 │   ├── flujo_negocio.md      # Ciclo de vida de materiales, pedidos y algoritmo auditor
 │   ├── tour_pruebas.md       # Guía paso a paso para demostrar todo el sistema
 │   ├── tutorial_app.md       # Tutorial completo de la app Flutter con datos de prueba
+│   ├── guia_usuario.md       # Guía fácil para cualquier persona (misiones paso a paso)
 │   └── api.md                # Endpoints REST y eventos de Socket.io
 │
 ├── .gitignore
