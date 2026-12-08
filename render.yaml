@@ -1,0 +1,26 @@
+# Backend ConstructX (Node + Express + SQLite + Socket.io) en Render — plan gratuito.
+# Render → New → Blueprint → elige este repositorio. Guía: docs/publicar_gratis.md
+#
+# Importante (plan gratis): el servidor se "duerme" tras 15 min sin uso (tarda ~1 min en despertar)
+# y su disco no es permanente: al dormirse o redesplegar, la base vuelve a los datos de ejemplo.
+services:
+  - type: web
+    name: constructx-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run db:init && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      # Quién puede usar la API. "https://*.netlify.app" acepta tu app en Netlify; para cerrarlo pon tu dirección exacta.
+      - key: CORS_ORIGIN
+        value: https://*.netlify.app
+      - key: ALERTA_INTERVALO_MIN
+        value: "15"

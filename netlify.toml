@@ -1,0 +1,41 @@
+# App ConstructX (Flutter web) en Netlify — plan gratuito.
+# Solo hay que definir la variable API_URL en Netlify (dirección del backend en Render).
+# Guía paso a paso: docs/publicar_gratis.md
+
+[build]
+  base    = "mobile"
+  command = "bash tool/netlify_build.sh"
+  publish = "build/web"
+
+# La app usa rutas con "#", pero si alguien abre otra ruta se sirve la app igual.
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200
+
+# Archivos de la app con nombre fijo: siempre la versión más nueva.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy        = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/flutter_bootstrap.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/main.dart.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.json"
+  [headers.values]
+    Content-Type = "application/manifest+json"

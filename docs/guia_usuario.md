@@ -11,6 +11,8 @@ Sigue los pasos **en orden**, uno por uno. En cada paso te decimos:
 > Los **clientes** piden material y se lo llevan en camión a su obra.
 > Los **trabajadores** de la empresa preparan los pedidos, cuidan el almacén y vigilan que no se pierda material.
 
+> 📲 **¿La quieres en tu iPhone?** Si ya está publicada en internet, ábrela en **Safari** → toca **Compartir** (cuadrito con flecha) → **Agregar a pantalla de inicio** → **Agregar**. Versión con dibujos de esta guía: `/guia.html` dentro de la app publicada. Cómo publicarla gratis: [`publicar_gratis.md`](publicar_gratis.md).
+
 ---
 
 ## Parte 1 · Encender todo (lo hace quien instala, una sola vez)

@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#E2600F">
+<link rel="icon" type="image/png" href="favicon.png">
+<title>Guía fácil de ConstructX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, warm and very plain: for any age
+   IDEA a job-site instruction card: big orange signage, numbered steps, a field you copy from
+   PICTURE three iPhones showing how the app lands on the home screen
+   COLOUR white ground, ConstructX orange #E2600F leading, green for "verás", blue for "escribe"
+   TYPE Barlow Condensed (signage) + Atkinson Hyperlegible (easy reading)
+   LAYOUT laptop: orange band with title left, phones right; phone: title, phones, then the cards */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#16120f);--ink:light-dark(#1f1812,#f5ede5);--soft:light-dark(#6a5a4d,#c3b4a6);
+--or:light-dark(#E2600F,#ff7a2b);--or-ink:#ffffff;--band:#E2600F;--band-dk:#b84a06;
+--panel:light-dark(#fff4ea,#231b15);--line:light-dark(#f0d9c6,#3a2e25);
+--ok:light-dark(#1b7f45,#55d18a);--ok-bg:light-dark(#e7f6ed,#16301f);
+--w:light-dark(#1d58b8,#7fb0ff);--w-bg:light-dark(#eaf1fd,#172338);
+--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+h2{font-size:clamp(32px,4.5vw,44px);margin-bottom:.4em}
+h3{font-size:28px}
+b{font-weight:700}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:var(--band);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 3rem);background-image:repeating-linear-gradient(-45deg,transparent 0 22px,rgba(0,0,0,.05) 22px 44px)}
+.hero .wrap{display:grid;gap:32px;align-items:center}
+@media(min-width:900px){.hero .wrap{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.hero h1{font-size:clamp(48px,7vw,80px)}
+.hero p{font-size:20px;max-width:34em;margin:.6em 0 0}
+.hero .tag{display:inline-block;background:#fff;color:var(--band-dk);font-weight:700;border-radius:8px;padding:4px 12px;margin-top:18px;font-size:16px}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,22px)}
+.phone figure{margin:0}
+.phone svg{width:100%;height:auto;display:block;filter:drop-shadow(0 8px 0 var(--band-dk))}
+.phone figcaption{margin-top:10px;font-size:16px;line-height:1.3}
+.phone figcaption b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:24px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:15px;border-radius:999px;padding:2px 12px;white-space:nowrap}
+.c-t{background:var(--panel);color:var(--or);border:2px solid var(--or)}
+.c-w{background:var(--w-bg);color:var(--w)}
+.c-v{background:var(--ok-bg);color:var(--ok)}
+.grid2{display:grid;gap:24px}
+@media(min-width:760px){.grid2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--or);color:#fff;font:700 22px/40px "Barlow Condensed",sans-serif;text-align:center}
+.do{margin:0}
+.type{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.field{font:700 18px/1.3 ui-monospace,Menlo,monospace;background:var(--bg);color:var(--w);border:2px solid var(--w);border-radius:8px;padding:6px 12px;overflow-wrap:anywhere}
+.copy{font:inherit;font-size:15px;border:0;background:var(--w);color:#fff;border-radius:8px;padding:8px 14px;min-height:40px;cursor:pointer}
+.copy:active{transform:translateY(1px)}
+.see{margin-top:8px;background:var(--ok-bg);color:var(--ink);border-left:5px solid var(--ok);border-radius:6px;padding:8px 12px}
+.see b:first-child{color:var(--ok)}
+.roles{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.role{background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:16px}
+.role h3{font-size:26px;color:var(--or)}
+.role p{margin:.3em 0 .6em;font-size:16px;color:var(--soft)}
+.pass{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px;font-size:18px}
+.progress{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.progress .wrap{display:flex;gap:16px;align-items:center;padding-block:10px}
+.bar{flex:1;height:14px;background:var(--panel);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--or);transition:width .3s}
+.count{font-weight:700;white-space:nowrap;font-size:16px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.nav a{scroll-snap-align:start;flex:none;text-decoration:none;color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:700;font-size:15px}
+.nav a.done{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.mission{border:2px solid var(--line);border-radius:18px;margin-top:28px;overflow:hidden;scroll-margin-top:80px}
+.mission header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--panel);padding:16px 20px;border-bottom:2px solid var(--line)}
+.mission header h3 span{color:var(--or)}
+.mission .body{padding:4px 20px 18px}
+.mission .intro{margin:14px 0 0;color:var(--soft)}
+.tip{margin-top:14px;background:var(--panel);border-radius:10px;padding:12px 14px;font-size:16px}
+.done-btn{font:700 16px "Atkinson Hyperlegible",sans-serif;min-height:44px;padding:8px 16px;border-radius:10px;border:2px solid var(--ok);background:var(--bg);color:var(--ok);cursor:pointer}
+.mission.is-done{border-color:var(--ok)}
+.mission.is-done .done-btn{background:var(--ok);color:#fff}
+.help{width:100%;border-collapse:collapse}
+.help th,.help td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.help th{font-size:16px;color:var(--soft)}
+.help td:first-child{font-weight:700;width:42%}
+.scroll{overflow-x:auto}
+details{margin-top:16px}
+summary{cursor:pointer;font-weight:700;color:var(--or);min-height:44px;display:flex;align-items:center}
+pre{background:#1f1812;color:#ffe9d6;border-radius:10px;padding:14px;overflow-x:auto;font-size:15px}
+.end{background:var(--band);color:#fff;text-align:left}
+.end h2{color:#fff}
+.end p{max-width:40em}
+.small{font-size:15px;color:var(--soft)}
+@media(max-width:600px){body{font-size:17px}.mission .body{padding:4px 14px 16px}.mission header{padding:14px}.help td,.help th{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;width:auto!important}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>Guía fácil de ConstructX</h1>
+      <p>La tienda de material de construcción en tu teléfono. Sigue los pasos en orden, uno por uno. No necesitas saber de computadoras.</p>
+      <span class="tag">Gratis · iPhone, Android y computadora</span>
+    </div>
+    <div class="phones" aria-label="Cómo poner ConstructX en tu iPhone, en 3 pasos">
+      <figure class="phone"><svg viewBox="0 0 120 230" role="img" aria-label="Safari abierto con el botón Compartir marcado"><rect x="3" y="3" width="114" height="224" rx="20" fill="#1f1812"/><rect x="9" y="9" width="102" height="212" rx="15" fill="#fff"/><rect x="45" y="14" width="30" height="7" rx="3.5" fill="#1f1812"/><rect x="16" y="28" width="88" height="12" rx="6" fill="#eee"/><rect x="16" y="48" width="88" height="44" rx="6" fill="#E2600F"/><path d="M40 82 60 62 80 82Z" fill="#fff4ea"/><rect x="16" y="100" width="40" height="34" rx="5" fill="#fbe3d0"/><rect x="64" y="100" width="40" height="34" rx="5" fill="#fbe3d0"/><rect x="16" y="142" width="88" height="8" rx="4" fill="#eee"/><rect x="16" y="156" width="60" height="8" rx="4" fill="#eee"/><rect x="9" y="190" width="102" height="31" fill="#f4f4f4"/><circle cx="60" cy="204" r="13" fill="none" stroke="#E2600F" stroke-width="3"/><path d="M60 197v11M55 201l5-5 5 5M54 205v6h12v-6" fill="none" stroke="#1d58b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <figcaption><b>1. Abre en Safari</b>Toca el cuadrito con flecha <b style="display:inline;font:inherit">Compartir</b>.</figcaption></figure>
+      <figure class="phone"><svg viewBox="0 0 120 230" role="img" aria-label="Menú Compartir con Agregar a pantalla de inicio marcado"><rect x="3" y="3" width="114" height="224" rx="20" fill="#1f1812"/><rect x="9" y="9" width="102" height="212" rx="15" fill="#ddd"/><rect x="45" y="14" width="30" height="7" rx="3.5" fill="#1f1812"/><rect x="9" y="70" width="102" height="151" rx="14" fill="#fff"/><rect x="16" y="84" width="88" height="20" rx="5" fill="#f2f2f2"/><rect x="16" y="110" width="88" height="20" rx="5" fill="#f2f2f2"/><rect x="14" y="136" width="92" height="26" rx="6" fill="#fff4ea" stroke="#E2600F" stroke-width="3"/><rect x="22" y="143" width="12" height="12" rx="3" fill="none" stroke="#1f1812" stroke-width="1.6"/><path d="M28 146v6M25 149h6" stroke="#1f1812" stroke-width="1.6"/><rect x="40" y="146" width="58" height="6" rx="3" fill="#1f1812"/><rect x="16" y="168" width="88" height="20" rx="5" fill="#f2f2f2"/><rect x="16" y="194" width="88" height="20" rx="5" fill="#f2f2f2"/></svg>
+        <figcaption><b>2. Agregar a inicio</b>Baja y toca «Agregar a pantalla de inicio».</figcaption></figure>
+      <figure class="phone"><svg viewBox="0 0 120 230" role="img" aria-label="Pantalla de inicio con el ícono CX de ConstructX"><rect x="3" y="3" width="114" height="224" rx="20" fill="#1f1812"/><rect x="9" y="9" width="102" height="212" rx="15" fill="#7cb7d9"/><rect x="9" y="140" width="102" height="81" fill="#4f8fb3"/><rect x="45" y="14" width="30" height="7" rx="3.5" fill="#1f1812"/><g fill="#ffffff" opacity=".55"><rect x="18" y="34" width="18" height="18" rx="5"/><rect x="42" y="34" width="18" height="18" rx="5"/><rect x="66" y="34" width="18" height="18" rx="5"/><rect x="90" y="34" width="12" height="18" rx="5"/><rect x="18" y="62" width="18" height="18" rx="5"/><rect x="42" y="62" width="18" height="18" rx="5"/></g><rect x="64" y="60" width="38" height="38" rx="9" fill="#E2600F" stroke="#fff" stroke-width="2.5"/><path d="M70 76 83 66 96 76Z" fill="#fff4ea"/><text x="83" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="12" fill="#fff">CX</text><rect x="20" y="196" width="80" height="16" rx="8" fill="#ffffff" opacity=".4"/></svg>
+        <figcaption><b>3. ¡Listo!</b>Toca «Agregar». Abre ConstructX como cualquier app.</figcaption></figure>
+    </div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap grid2">
+    <div>
+      <h2>Antes de empezar</h2>
+      <p>Cada paso tiene un número naranja y hasta tres partes:</p>
+      <div class="legend"><span class="chip c-t">Toca</span><span class="chip c-w">Escribe</span><span class="chip c-v">Verás</span></div>
+      <ol class="steps" style="margin-top:16px">
+        <li><p class="do"><b>Toca</b> te dice qué botón apretar, con su nombre en negritas.</p></li>
+        <li><p class="do"><b>Escribe</b> es el recuadro azul: ponlo igualito. Toca <b>Copiar</b> y pégalo.<span class="type"><span class="field">ConstructX123!</span><button class="copy" type="button">Copiar</button></span></p></li>
+        <li><p class="do"><b>Verás</b> es el recuadro verde: lo que debe aparecer. Si aparece, ¡vas bien!</p></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Cómo abrir la app</h3>
+      <ol class="steps">
+        <li><p class="do">Pide a quien instaló ConstructX la <b>dirección de la app</b>. Se parece a <b>constructx.netlify.app</b>.</p></li>
+        <li><p class="do">En iPhone ábrela en <b>Safari</b> (no en Chrome) y sigue los 3 dibujos de arriba.</p></li>
+        <li><p class="do">En Android ábrela en <b>Chrome</b>, toca los <b>tres puntitos ⋮</b> y luego <b>Instalar app</b>.</p></li>
+        <li><p class="do">La primera vez del día puede tardar <b>un minuto</b>: el servidor gratuito se está despertando. Si sale un aviso, toca <b>Reintentar</b>.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>¿Quién es quién?</h2>
+    <p>Hay 4 tipos de persona y cada una ve cosas distintas. Ya hay cuentas listas para probar.</p>
+    <div class="roles" id="roles"></div>
+    <div class="pass"><span>La contraseña de todas es</span><span class="type" style="margin:0"><span class="field">ConstructX123!</span><button class="copy" type="button">Copiar</button></span></div>
+    <p class="small">Lleva C y X mayúsculas y el signo ! al final. Atajo: en la pantalla de Ingresar hay botones <b>Cliente · Admin · Bodega · Residente</b> que llenan todo solos.</p>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card"><h3>Para entrar</h3><ol class="steps"><li><p class="do">Toca <b>Cuenta</b> (abajo a la derecha) y luego <b>Ingresar</b>.</p></li><li><p class="do">Escribe el <b>correo</b> de la persona y la <b>contraseña</b>.</p></li><li><p class="do">Toca <b>Entrar</b>.</p></li></ol></div>
+      <div class="card"><h3>Para ver cosas en vivo</h3><p style="margin:.4em 0 0">Algunas misiones necesitan <b>dos pantallas</b> a la vez: tu teléfono (<b>Pantalla A</b>) y otro teléfono o la computadora (<b>Pantalla B</b>). En la computadora puedes usar una ventana de incógnito con <b>Ctrl + Shift + N</b>. Cada pantalla tiene su propia sesión.</p></div>
+    </div>
+  </div>
+</section>
+
+<nav class="progress" aria-label="Avance de misiones">
+  <div class="wrap"><div class="bar" aria-hidden="true"><i id="barra"></i></div><span class="count" id="cuenta">0 de 10 misiones</span></div>
+  <div class="wrap nav" id="nav" style="padding-bottom:10px"></div>
+</nav>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Misiones para probar todo</h2>
+    <p>Hazlas en orden. Cada una dura de 2 a 5 minutos. Cuando termines una, toca <b>La terminé</b> y se pinta de verde.</p>
+    <div id="misiones"></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <h2>Si algo no sale</h2>
+    <div class="scroll"><table class="help stack"><thead><tr><th>Lo que ves</th><th>Qué hacer</th></tr></thead><tbody id="ayuda"></tbody></table></div>
+    <details>
+      <summary>Para quien instala: encender todo en la computadora</summary>
+      <p>Abre dos ventanas de terminal. En la primera, el servidor (no la cierres):</p>
+      <pre>cd ConstructX/backend
+npm install
+npm run db:reset
+npm start</pre>
+      <p>En la segunda, la app:</p>
+      <pre>cd ConstructX/mobile
+flutter pub get
+flutter run -d chrome</pre>
+      <p>Para publicarla gratis en internet (Render + Netlify) sigue <b>docs/publicar_gratis.md</b>. Para empezar de cero con los datos de ejemplo: <b>npm run db:reset</b>.</p>
+    </details>
+  </div>
+</section>
+
+<footer class="band end">
+  <div class="wrap">
+    <h2>¡Terminaste!</h2>
+    <p>Si en todas las misiones apareció lo que dice <b>Verás</b>, ConstructX funciona completo. Los nombres, teléfonos y direcciones de las misiones son de ejemplo: úsalos tal cual para probar.</p>
+  </div>
+</footer>
+
+<script>
+{
+const R=[
+ ['Cliente','Compra material y lo recibe en su obra.','cliente@constructx.mx'],
+ ['Bodeguero','Prepara pedidos, manda el camión y cuida el almacén.','bodega@constructx.mx'],
+ ['Residente de obra','Trabaja en la construcción y anota cuánto material se usó.','residente@constructx.mx'],
+ ['Administradora','La jefa: ve ventas, precios, empleados y alertas.','admin@constructx.mx']];
+// Paso: [qué tocar, qué escribir (o ''), qué verás (o '')]
+const M=[
+ {t:'Pasear por la tienda',i:'Sin entrar con ninguna cuenta.',s:[
+  ['Abre la app y <b>no entres</b> con ninguna cuenta.','','Fotos grandes, «Compra por categoría» y «Más vendidos».'],
+  ['Toca el <b>sol / luna</b> de arriba a la derecha.','','La app se pone oscura. Tócalo otra vez para volver a clara.'],
+  ['Toca <b>Catálogo</b> (abajo).','','Dice <b>13 producto(s)</b>.'],
+  ['Toca el botón <b>Acero</b>.','','Quedan <b>4</b> productos. Toca <b>Todo</b> y vuelven los 13.'],
+  ['Toca la caja <b>¿Qué necesitas para tu obra?</b>, escribe y presiona <b>Enter</b> (o <b>Buscar</b> en el teclado).','cemento gris','Queda 1 producto: <b>Cemento gris CPC 30R</b> a <b>$245.00</b>.'],
+  ['Toca <b>Agregar</b> <b>3 veces</b> y luego <b>Carrito</b>.','','<b>3 bulto</b>, total <b>$1,207.05</b> y «Crea tu cuenta para hacer tu pedido».']],
+  n:'¿Por qué $1,207.05? 3 bultos × $245 = $735, más el camión: $472.05. Si compras $25,000 o más, el camión es gratis.'},
+ {t:'Mandar un mensaje a la tienda',s:[
+  ['Toca <b>Cuenta</b> y luego <b>Contacto</b>. En <b>Nombre</b>:','Laura Prueba',''],
+  ['En <b>Correo</b>:','laura@ejemplo.mx',''],
+  ['En <b>Asunto</b> toca y elige <b>Cotización por volumen</b>.','',''],
+  ['En <b>Mensaje</b>:','Necesito 2,000 blocks para el lunes',''],
+  ['Toca <b>Enviar mensaje</b>.','','<b>¡Mensaje enviado!</b> La jefa lo lee en la misión 8.']]},
+ {t:'Hacerte cliente y pedir material',i:'Sigue con los 3 bultos del carrito. En la Pantalla B entra como Bodeguero (bodega@constructx.mx): verás «Pedidos de flete» y «En vivo» en verde.',s:[
+  ['Pantalla A: toca <b>Carrito</b> y <b>Crear cuenta y continuar</b>. En <b>Nombre</b>:','Laura Obra Prueba',''],
+  ['En <b>Empresa (opcional)</b>:','Construcciones LP',''],
+  ['En <b>Correo</b>:','laura@ejemplo.mx',''],
+  ['En <b>Teléfono</b>:','81 5555 0101',''],
+  ['En <b>Dirección de entrega</b>:','Calle Roble 123, Col. Centro, Monterrey',''],
+  ['En <b>Contraseña</b> y toca <b>Crear cuenta</b>:','ObraSegura2026','Regresas al carrito con tus 3 bultos y el botón <b>Confirmar pedido</b>.'],
+  ['Toca <b>Confirmar pedido</b>.','','«¡Listo! Tu flete está en preparación» y un <b>Folio</b> de 8 letras y números. Anótalo.'],
+  ['Mira la Pantalla B <b>sin tocar nada</b>.','','Aparece solo: <b>Nuevo pedido de flete · Laura Obra Prueba · $1,207.05</b>.'],
+  ['Pantalla A: toca <b>Seguir mi pedido</b>.','','Tres pasos: <b>Recibido</b> · En ruta · Entregado.']]},
+ {t:'Probar una contraseña equivocada',s:[
+  ['Pantalla A: <b>Mi cuenta</b> y <b>Cerrar sesión</b>. Luego <b>Cuenta</b>, <b>Ingresar</b> y en <b>Correo</b>:','laura@ejemplo.mx',''],
+  ['En <b>Contraseña</b> pon una mala a propósito y toca <b>Entrar</b>:','incorrecta','En rojo: <b>Credenciales inválidas</b>.'],
+  ['Ahora pon la buena y toca <b>Entrar</b>:','ObraSegura2026','Ya estás dentro como Laura.']]},
+ {t:'Bodeguero: mandar el camión',i:'Todo en la Pantalla B.',s:[
+  ['En el pedido de <b>Laura Obra Prueba</b> toca <b>Despachar</b>.','','Se abre una ventanita con Chofer <b>Jorge Ramírez</b>, Unidad <b>Torton NL-4521</b> y entrega mañana.'],
+  ['Toca <b>Salida a ruta</b>.','','El pedido pasa a la pestaña <b>En ruta (1)</b>.'],
+  ['Mira la Pantalla A sin tocar nada.','','Dice <b>En ruta</b> y «Chofer: Jorge Ramírez · Torton NL-4521».'],
+  ['Pantalla B: <b>En ruta (1)</b> y <b>Marcar entregado</b>.','','En la Pantalla A dice <b>Entregado</b> con fecha y hora.']]},
+ {t:'Bodeguero: el almacén',i:'Pantalla B, toca Inventario (abajo).',s:[
+  ['Mira arriba.','','Etiqueta roja <b>2 bajo mínimo</b>: Malla (38) y Polín (26) dicen <b>Reordenar</b>.'],
+  ['Busca el <b>Cemento</b>.','','Dice <b>327</b>: había 330 y Laura se llevó 3.'],
+  ['Toca <b>Entrada / Envío</b> y <b>Entrada de proveedor</b>. Material: <b>Malla electrosoldada 6x6 10/10</b>. En <b>Cantidad</b>:','20','Tras <b>Registrar entrada</b>: la malla sube a <b>58</b> y ya no dice Reordenar.'],
+  ['Otra vez <b>Entrada / Envío</b> y <b>Envío a obra</b>. Material: <b>Cemento gris CPC 30R</b>, obra <b>Torre Residencial Norte</b>. Cantidad (de más, a propósito):','5000','Tras <b>Autorizar envío</b>: en rojo <b>Stock insuficiente en inventario central</b>. No se pierde nada.'],
+  ['Cierra la ventanita, toca la tarjeta del <b>Polín</b> y en el mínimo escribe y toca <b>Guardar</b>:','20','El Polín ya no dice Reordenar.']]},
+ {t:'Residente de obra, ¡incluso sin internet!',i:'Pantalla A: cierra sesión y entra como Residente (residente@constructx.mx). Verás «Reporte de campo» con la obra Torre Residencial Norte.',s:[
+  ['Quita el internet: en el teléfono activa el <b>modo avión</b>. En la caja de <b>Varilla corrugada 3/8"</b>:','40','La barra sube a <b>30.0 %</b> y un aviso rojo: «2 material(es) superarían el avance + 5 %».'],
+  ['Toca <b>Enviar reporte</b>.','','<b>Guardado sin conexión</b> y un <b>1</b> rojo en Cuenta. Se guardó en el teléfono.'],
+  ['Quita el modo avión.','','En unos segundos, en Cuenta dice <b>Todo sincronizado</b> (o toca <b>Sincronizar</b>).'],
+  ['Toca <b>Solicitudes</b> y <b>Pedir material</b>. Obra: <b>Torre Residencial Norte</b>. Material: <b>Cemento gris CPC 30R</b>. Cantidad:','50',''],
+  ['En <b>Notas (opcional)</b> y toca <b>Enviar solicitud a bodega</b>:','Para el firme del lunes','Aparece como <b>Pendiente</b>.'],
+  ['Pantalla B (bodega): <b>Solicitudes</b> y <b>Aprobar y enviar</b>.','','En la Pantalla A cambia sola a <b>Aprobada</b>.'],
+  ['Ahora prueba un «no». Residente: <b>Pedir material</b>, Cemento, cantidad:','9999','En bodega el botón Aprobar sale gris: no alcanza.'],
+  ['Bodega: toca <b>Rechazar</b> y en <b>Motivo del rechazo</b>:','No hay tanto, pide en dos partes','La residente ve <b>Rechazada</b> con el motivo.']]},
+ {t:'Administradora (la jefa)',i:'Pantalla B: Cuenta, Cerrar sesión y entra como Admin (admin@constructx.mx).',s:[
+  ['Mira el <b>Panel de control</b>.','','Ventas del mes, fletes pendientes, avance de obra y alertas.'],
+  ['Baja hasta <b>Alertas de desviación</b> y toca <b>Marcar revisada</b>.','','Alerta naranja: «Posible merma o robo en Cimientos: Varilla corrugada 3/8"», <b>+10.0 %</b>. Es por las 40 varillas.'],
+  ['Toca <b>Reportes</b>, prueba <b>7 / 14 / 30 días</b> y toca una barra.','','Una gráfica de ventas con el valor de cada día.'],
+  ['<b>Gestión</b>, <b>Productos y precios</b>, toca el precio del Cemento (<b>$245.00 ✎</b>):','259.90','<b>Precio actualizado</b>.'],
+  ['Apaga el interruptor <b>En tienda</b> del Polín.','','Ya no sale en la tienda. Vuelve a encenderlo.'],
+  ['Toca <b>Nuevo producto</b>. SKU <b>CLA-4</b>, Unidad <b>kg</b>, Precio <b>38</b>, categoría <b>Madera y cimbra</b>. Nombre:','Clavo para madera 4"','Tras <b>Crear</b>, el clavo aparece en la lista.'],
+  ['<b>Gestión</b>, <b>Usuarios</b>, pestaña <b>Clientes</b>: en <b>María Garza</b> toca <b>Desactivar</b>.','','María queda en gris y no puede entrar. Toca <b>Reactivar</b>.'],
+  ['Toca <b>Empleado</b>: nombre <b>Pedro Almacén</b>, rol <b>Bodeguero</b>, contraseña <b>Bodega2026!</b>. Correo:','pedro@constructx.mx','Tras <b>Crear cuenta</b>, Pedro solo ve lo de bodega.'],
+  ['<b>Gestión</b>, <b>Mensajes de contacto</b>.','','Está el mensaje de <b>Laura Prueba</b>. Toca <b>Marcar como leído</b>.']]},
+ {t:'Que la alerta se arregle sola',s:[
+  ['Pantalla A (residente): <b>Campo</b>. Mueve la barrita <b>Avance real</b> hasta <b>30 %</b>.','',''],
+  ['Toca <b>Enviar reporte</b>.','','<b>Reporte enviado</b>.'],
+  ['Pantalla B (admin): toca <b>Dashboard</b>.','','Las alertas desaparecen solas: la obra ya avanzó lo mismo que el material usado.']]},
+ {t:'Cliente: perfil y camión gratis',i:'Pantalla A: cierra sesión y entra como Cliente (cliente@constructx.mx).',s:[
+  ['Toca <b>Mi cuenta</b>, abre un pedido <b>Entregado</b> y toca <b>Volver a pedir</b>.','','Te lleva al carrito con lo mismo.'],
+  ['<b>Mi cuenta</b>, <b>Mi perfil</b>, en <b>Teléfono</b> y toca <b>Guardar cambios</b>:','81 2222 3333','<b>Perfil actualizado</b>.'],
+  ['En <b>Cambiar contraseña</b>, la actual es ConstructX123! y la nueva:','NuevaClave2026','Tras <b>Actualizar contraseña</b>, entra con la nueva.'],
+  ['<b>Catálogo</b>, foto de la <b>Malla electrosoldada</b>, toca <b>+</b> hasta <b>16</b> y <b>Agregar</b>. Luego <b>Carrito</b>.','','Más de $25,000 y <b>Flete: Gratis</b>.'],
+  ['<b>Mi cuenta</b>, <b>Cerrar sesión</b> y toca <b>Carrito</b>.','','<b>Tu carrito está vacío</b>: al salir se borra para que nadie vea tus compras.']]}];
+const H=[
+ ['Tarda mucho o dice «está despertando»','Es normal la primera vez del día en el plan gratuito. Espera un minuto y toca Reintentar.'],
+ ['«No hay conexión con el servidor»','Revisa tu internet. Si estás en la computadora, revisa que la ventana del servidor siga abierta.'],
+ ['Dice «Reconectando…» en vez de «En vivo»','Espera unos segundos; se arregla solo.'],
+ ['«Credenciales inválidas»','Revisa correo y contraseña: ConstructX123! lleva mayúsculas y el ! al final.'],
+ ['No veo «Agregar a pantalla de inicio»','Abre la dirección en Safari, no en Chrome. Baja en el menú Compartir; a veces está más abajo.'],
+ ['Desaparecieron mis pedidos de prueba','En el plan gratuito el servidor vuelve a los datos de ejemplo cuando se reinicia. Empieza otra vez desde la misión 1.'],
+ ['No se ven las fotos','Las fotos vienen de internet. Sin conexión verás un dibujito en su lugar.'],
+ ['Un botón no responde','Espera a que se quite el aviso de abajo o desliza la pantalla hacia arriba.']];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const campo=v=>`<span class="type"><span class="field">${esc(v)}</span><button class="copy" type="button">Copiar</button></span>`;
+document.getElementById('roles').innerHTML=R.map(r=>`<div class="role"><h3>${r[0]}</h3><p>${r[1]}</p>${campo(r[2])}</div>`).join('');
+document.getElementById('misiones').innerHTML=M.map((m,k)=>`<article class="mission" id="mision-${k+1}"><header><h3><span>Misión ${k+1}</span> · ${m.t}</h3><button class="done-btn" type="button" data-k="${k}" aria-pressed="false">La terminé</button></header><div class="body">${m.i?`<p class="intro">${m.i}</p>`:''}<ol class="steps">${m.s.map(p=>`<li><div><p class="do">${p[0]}</p>${p[1]?campo(p[1]):''}${p[2]?`<div class="see"><b>Verás:</b> ${p[2]}</div>`:''}</div></li>`).join('')}</ol>${m.n?`<p class="tip">${m.n}</p>`:''}</div></article>`).join('');
+document.getElementById('nav').innerHTML=M.map((m,k)=>`<a href="#mision-${k+1}" id="nav-${k}">${k+1}. ${m.t.split(/[,:!]/)[0]}</a>`).join('');
+document.getElementById('ayuda').innerHTML=H.map(h=>`<tr><td data-l="Lo que ves">${h[0]}</td><td data-l="Qué hacer">${h[1]}</td></tr>`).join('');
+let hechas=[];
+try{hechas=JSON.parse(localStorage.getItem('cx-guia')||'[]')}catch(e){hechas=[]}
+const pintar=()=>{
+  document.querySelectorAll('.done-btn').forEach(b=>{const k=+b.dataset.k,on=hechas.includes(k);b.closest('.mission').classList.toggle('is-done',on);b.textContent=on?'Terminada ✓':'La terminé';b.setAttribute('aria-pressed',on);document.getElementById('nav-'+k).classList.toggle('done',on)});
+  document.getElementById('barra').style.width=(hechas.length/M.length*100)+'%';
+  document.getElementById('cuenta').textContent=`${hechas.length} de ${M.length} misiones`;
+};
+document.addEventListener('click',async e=>{
+  const c=e.target.closest('.copy');
+  if(c){const v=c.previousElementSibling.textContent;try{await navigator.clipboard.writeText(v);c.textContent='¡Copiado!'}catch(err){c.textContent='Escríbelo a mano'}setTimeout(()=>{c.textContent='Copiar'},1600);return}
+  const d=e.target.closest('.done-btn');
+  if(d){const k=+d.dataset.k;hechas=hechas.includes(k)?hechas.filter(x=>x!==k):hechas.concat(k);try{localStorage.setItem('cx-guia',JSON.stringify(hechas))}catch(err){}pintar()}
+});
+pintar();
+}
+</script>
+</body>
+</html>

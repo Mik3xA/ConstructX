@@ -43,7 +43,8 @@ constructx/
 │   │   ├── core/             # api/, models/, logic/ (reglas puras), services/ (auth, carrito, socket, sync offline), theme/, data/
 │   │   └── features/         # tienda/, auth/, cliente/, residente/, bodega/, admin/, comun/
 │   ├── test/                 # unit/, widget/ (app completa con backend simulado), integracion/ (backend real)
-│   ├── tool/                 # test_integracion.sh (backend real) y test_recorrido_web.sh (tour con la app real)
+│   ├── tool/                 # test_integracion.sh, test_recorrido_web.sh y netlify_build.sh (compilación en Netlify)
+│   ├── web/                  # index.html (PWA + pantalla de carga), manifest, íconos y guia.html (guía visual)
 │   └── pubspec.yaml
 │
 ├── e2e/                      # Pruebas end-to-end con Playwright (levantan backend + frontend)
@@ -55,8 +56,11 @@ constructx/
 │   ├── tour_pruebas.md       # Guía paso a paso para demostrar todo el sistema
 │   ├── tutorial_app.md       # Tutorial completo de la app Flutter con datos de prueba
 │   ├── guia_usuario.md       # Guía fácil para cualquier persona (misiones paso a paso)
+│   ├── publicar_gratis.md    # Publicar gratis: backend en Render, app PWA en Netlify, iPhone
 │   └── api.md                # Endpoints REST y eventos de Socket.io
 │
+├── netlify.toml              # Netlify: compila mobile/ como PWA (base, comando, publish, cabeceras)
+├── render.yaml               # Render Blueprint: backend en el plan gratuito
 ├── .gitignore
 └── README.md
 ```

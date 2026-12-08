@@ -40,6 +40,14 @@ class ApiClient {
     return jsonDecode(utf8.decode(r.bodyBytes));
   }
 
+  /// Un servidor gratuito (Render) que estaba dormido tarda hasta ~1 min en despertar.
+  static const tiempoMaximo = Duration(seconds: 30);
+
+  /// Despierta al servidor sin esperar respuesta (se llama al abrir la app).
+  void despertar() {
+    _http.get(Uri.parse('$baseUrl/health')).timeout(const Duration(seconds: 90)).then((_) {}, onError: (_) {});
+  }
+
   Future<http.Response> _crudo(String metodo, String ruta, {Object? cuerpo, Map<String, String?>? query}) async {
     final params = <String, String>{
       for (final e in (query ?? {}).entries)
@@ -52,9 +60,9 @@ class ApiClient {
     if (token != null) req.headers['authorization'] = 'Bearer $token';
     if (cuerpo != null) req.body = jsonEncode(cuerpo);
     try {
-      return await http.Response.fromStream(await _http.send(req).timeout(const Duration(seconds: 15)));
+      return await http.Response.fromStream(await _http.send(req).timeout(tiempoMaximo));
     } on TimeoutException {
-      throw ApiException(0, 'El servidor tardó demasiado en responder.');
+      throw ApiException(0, 'El servidor tardó demasiado en responder. Si nadie lo usaba, está despertando: espera un minuto y toca Reintentar.');
     } catch (e) {
       if (e is ApiException) rethrow;
       throw ApiException(0, 'No hay conexión con el servidor.');

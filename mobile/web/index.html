@@ -1,58 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="es">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
+  <!-- Lo reemplaza el valor de `--base-href` de `flutter build web`. -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="ConstructX: material de construcción y control de obra">
+  <meta name="theme-color" content="#E2600F">
 
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
-
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
-
-  <!-- iOS meta tags & icons -->
+  <!-- Instalable en iPhone/iPad (Safari → Compartir → Agregar a pantalla de inicio) y Android -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="ConstructX">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="manifest" href="manifest.json">
 
   <title>ConstructX</title>
-  <link rel="manifest" href="manifest.json">
+  <style>
+    html, body { margin: 0; height: 100%; background: #F7F3ED; }
+    @media (prefers-color-scheme: dark) { html, body { background: #121212; } #cargando p { color: #F1ECE4; } }
+    #cargando {
+      position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 18px; font-family: -apple-system, system-ui, "Segoe UI", Roboto, sans-serif; transition: opacity .3s;
+    }
+    #cargando img { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 8px 24px rgba(226, 96, 15, .3); }
+    #cargando p { margin: 0; color: #2A241F; font-size: 15px; }
+    #cargando .barra { width: 140px; height: 4px; border-radius: 4px; background: rgba(226, 96, 15, .2); overflow: hidden; }
+    #cargando .barra::after { content: ""; display: block; width: 40%; height: 100%; background: #E2600F; border-radius: 4px; animation: ir 1.1s ease-in-out infinite; }
+    @keyframes ir { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
-
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <div id="cargando">
+    <img src="icons/apple-touch-icon.png" alt="">
+    <p>Cargando ConstructX…</p>
+    <div class="barra"></div>
+  </div>
+  <script>
+    // Quita la pantalla de carga cuando Flutter dibuja el primer cuadro.
+    window.addEventListener('flutter-first-frame', function () {
+      var c = document.getElementById('cargando');
+      if (c) { c.style.opacity = '0'; setTimeout(function () { c.remove(); }, 300); }
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

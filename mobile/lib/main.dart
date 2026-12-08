@@ -9,6 +9,7 @@ import 'core/services/almacen.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await initializeDateFormatting('es_MX');
-  final deps = Dependencias(api: ConstructxApi(ApiClient()), almacen: await Almacen.abrir());
+  final cliente = ApiClient()..despertar();
+  final deps = Dependencias(api: ConstructxApi(cliente), almacen: await Almacen.abrir());
   runApp(ConstructxApp(deps: deps));
 }

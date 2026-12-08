@@ -57,6 +57,10 @@ tool/test_recorrido_web.sh      # la APP REAL en el navegador, manejada con clic
 
 Tutorial manual paso a paso con los datos a capturar: [`docs/tutorial_app.md`](../docs/tutorial_app.md).
 
+## Publicar como app de iPhone (gratis)
+
+Netlify compila esta carpeta con `tool/netlify_build.sh` (necesita la variable `API_URL`, p. ej. `https://constructx-api.onrender.com/api`) y publica `build/web` como PWA. En el iPhone: Safari → Compartir → Agregar a pantalla de inicio. Al arrancar, `ApiClient.despertar()` hace ping a `/api/health` para despertar el servidor gratuito, y cada petición tiene un límite de 30 s con un mensaje claro. Guía completa: [`docs/publicar_gratis.md`](../docs/publicar_gratis.md). La guía visual para usuarios queda en `/guia.html`.
+
 ## Estructura
 
 ```

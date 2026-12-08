@@ -66,6 +66,12 @@ Para un teléfono físico: `flutter run --dart-define=API_URL=http://<IP-de-tu-P
 
 👉 **Tutorial técnico de la app:** [`docs/tutorial_app.md`](docs/tutorial_app.md)
 
+## Publicar gratis e instalar en iPhone
+
+La app se publica como **PWA** en Netlify (gratis) y el servidor en Render (plan gratuito). En el iPhone se abre en Safari → **Compartir** → **Agregar a pantalla de inicio** y queda como una app más. Paso a paso: [`docs/publicar_gratis.md`](docs/publicar_gratis.md).
+
+La guía visual para usuarios se publica junto con la app en `/guia.html` (fuente: `mobile/web/guia.html`).
+
 ## Correos (recibos)
 
 Sin configurar SMTP, los recibos **no se envían**: se guardan como HTML en `backend/correos/recibo-<folio>.html` para que los abras en el navegador. Para enviarlos de verdad, llena en `backend/.env`:
@@ -123,6 +129,7 @@ npm test
 - [`docs/tour_pruebas.md`](docs/tour_pruebas.md) — tour de pruebas paso a paso (página web)
 - [`docs/guia_usuario.md`](docs/guia_usuario.md) — guía fácil para todas las edades (misiones con los datos a escribir)
 - [`docs/tutorial_app.md`](docs/tutorial_app.md) — tutorial completo de la app Flutter con datos de prueba
+- [`docs/publicar_gratis.md`](docs/publicar_gratis.md) — publicar gratis (Render + Netlify) e instalar en iPhone/Android
 
 ## Fotografías
 
