@@ -38,8 +38,9 @@ Cuentas de prueba (contraseña `ConstructX123!`): `cliente@`, `admin@`, `bodega@
 
 ```bash
 flutter analyze                 # análisis estático (debe decir "No issues found!")
-flutter test                    # 36 unitarias + 8 de pantallas (sin backend)
+flutter test                    # 54: 36 de lógica + 18 de pantallas (sin backend)
 tool/test_integracion.sh        # 8 de integración contra el BACKEND REAL (BD temporal)
+tool/test_recorrido_web.sh      # la APP REAL en el navegador, manejada con clics: 19 pasos con los 4 roles a la vez
 ```
 
 | Archivo | Qué prueba |
@@ -50,7 +51,11 @@ tool/test_integracion.sh        # 8 de integración contra el BACKEND REAL (BD t
 | `test/unit/sesion_sync_test.dart` | Login, 401, **carrito en cero al cerrar sesión**, cola offline por usuario |
 | `test/unit/router_test.dart` | Qué puede abrir cada rol |
 | `test/widget/app_test.dart` | La app completa en tamaño teléfono: tienda, carrito, login, pestañas por rol, pedido, modo sin señal |
+| `test/widget/paneles_test.dart` | Bodega (despacho, inventario, reintentos sin duplicar, solicitudes), admin (precios, usuarios, reportes, mensajes) y seguimiento del cliente |
 | `test/integracion/backend_real_test.dart` | Con el backend real: roles (403), pedido en vivo por Socket.io, despacho con chofer, sin stock (409), sincronización offline sin duplicados, solicitudes de obra, admin |
+| `tool/recorrido_web.js` | Tour completo con la app compilada: registro desde el carrito, pedido, bodega en vivo, despacho, entrega, carrito en 0 al salir, residente sin señal, alerta naranja |
+
+Tutorial manual paso a paso con los datos a capturar: [`docs/tutorial_app.md`](../docs/tutorial_app.md).
 
 ## Estructura
 

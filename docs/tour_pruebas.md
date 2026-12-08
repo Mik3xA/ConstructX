@@ -229,39 +229,14 @@ npm test
 
 ---
 
-## Parte 5 · Tour de la app Flutter (teléfono)
+## Parte 5 · App Flutter (teléfono)
 
-La app (`mobile/`) usa **el mismo backend**: lo que hagas en el teléfono aparece en la web al instante, y al revés.
+La app usa **el mismo backend** que esta página web. El tutorial completo, con los datos exactos a capturar en cada paso y los 4 roles, está en **[`docs/tutorial_app.md`](tutorial_app.md)**.
 
-**Preparación**
-1. Backend corriendo: `cd backend && npm start`.
-2. `cd mobile && flutter pub get`.
-3. Abre la app:
-   - Emulador Android: `flutter run`.
-   - Navegador: `flutter run -d chrome`.
-   - Teléfono físico (misma red Wi-Fi): `flutter run --dart-define=API_URL=http://<IP-de-tu-PC>:3000`.
-
-**Tour**
-| # | Paso | Qué debes ver |
-|---|------|---------------|
-| 1 | Abre la app sin sesión | Tienda: carrusel con fotos, categorías, más vendidos. Pestañas Inicio · Catálogo · Carrito · Cuenta |
-| 2 | Catálogo → busca "cemento" → agrega 3 al carrito | Aviso "Agregado" y número en la pestaña Carrito |
-| 3 | Carrito → **Confirmar** | Pide "Crea tu cuenta o ingresa". Regístrate y vuelves al carrito con tus productos |
-| 4 | Confirma el pedido | Pantalla de éxito con folio. En la web, el admin y la bodega reciben el aviso en vivo |
-| 5 | Cuenta → Cerrar sesión | El carrito queda en **0** |
-| 6 | Ingresa como `bodega@constructx.mx` | Pestañas Fletes · Inventario · Solicitudes · Cuenta. El pedido del paso 4 aparece resaltado |
-| 7 | Fletes → **Despachar** (chofer y unidad) | Estado "En ruta". El cliente lo ve cambiar sin recargar |
-| 8 | Ingresa como `residente@constructx.mx` → Campo | Fases de la obra y su avance |
-| 9 | Activa modo avión, registra un consumo y un avance | "Guardado sin señal". En Cuenta se ve la cola pendiente |
-| 10 | Quita modo avión → Cuenta → **Sincronizar** | La cola queda vacía. Si el consumo supera avance + 5 %, al admin le llega la **alerta naranja** |
-| 11 | Solicitudes → **Nueva solicitud** | La bodega la recibe en vivo y puede aprobar o rechazar con motivo |
-| 12 | Ingresa como `admin@constructx.mx` | Dashboard con ventas, alertas y pedidos recientes. Reportes (7/14/30 días), Gestión (productos, usuarios, mensajes) |
-| 13 | Cuenta → cambia a modo oscuro | Tema oscuro mate, sin negro puro |
-
-**Pruebas automáticas de la app**
 ```bash
 cd mobile
 flutter analyze             # sin issues
-flutter test                # 44 pruebas (unitarias + pantallas)
+flutter test                # 54 pruebas (lógica y pantallas)
 tool/test_integracion.sh    # 8 pruebas contra el backend real
+tool/test_recorrido_web.sh  # el tour hecho por un robot con la app real: 19 pasos
 ```

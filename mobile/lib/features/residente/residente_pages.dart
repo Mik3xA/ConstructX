@@ -158,7 +158,7 @@ class _CampoPageState extends State<CampoPage> {
     final enRiesgo = tarea?.bom.where((l) => evaluarDesviacion(consumido: l.consumido + _hoy(l.materialId), presupuestado: l.presupuestado, avancePct: _avance).alerta).length ?? 0;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Reporte de campo'), actions: [IconButton(onPressed: _cargar, icon: const Icon(Icons.refresh))]),
+      appBar: AppBar(title: const Text('Reporte de campo'), actions: [IconButton(tooltip: 'Actualizar', onPressed: _cargar, icon: const Icon(Icons.refresh))]),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         if (_desdeCache)
           Padding(
@@ -169,9 +169,10 @@ class _CampoPageState extends State<CampoPage> {
         if (p.ubicacion != null) Text(p.ubicacion!, style: TextStyle(color: context.cx.textoSuave)),
         const SizedBox(height: 12),
         DropdownButtonFormField<String>(
+          isExpanded: true,
           initialValue: _faseId,
           decoration: const InputDecoration(labelText: 'Fase'),
-          items: [for (final f in p.fases) DropdownMenuItem(value: f.id, child: Text(f.nombre))],
+          items: [for (final f in p.fases) DropdownMenuItem(value: f.id, child: Text(overflow: TextOverflow.ellipsis, f.nombre))],
           onChanged: (v) => setState(() {
             _faseId = v;
             _tareaId = _fase?.tareas.firstOrNull?.id;
@@ -180,10 +181,11 @@ class _CampoPageState extends State<CampoPage> {
         ),
         const SizedBox(height: 10),
         DropdownButtonFormField<String>(
+          isExpanded: true,
           key: ValueKey(_faseId),
           initialValue: _tareaId,
           decoration: const InputDecoration(labelText: 'Tarea'),
-          items: [for (final t in fase?.tareas ?? <Tarea>[]) DropdownMenuItem(value: t.id, child: Text(t.nombre))],
+          items: [for (final t in fase?.tareas ?? <Tarea>[]) DropdownMenuItem(value: t.id, child: Text(overflow: TextOverflow.ellipsis, t.nombre))],
           onChanged: (v) => setState(() => _tareaId = v),
         ),
         const Encabezado('Consumo del día', subtitulo: 'Material vertido hoy en la tarea'),
@@ -478,17 +480,19 @@ class _NuevaSolicitudState extends State<_NuevaSolicitud> {
               const Text('Pedir material a bodega', style: TextStyle(fontSize: 19, fontWeight: FontWeight.w800)),
               const SizedBox(height: 12),
               DropdownButtonFormField<String>(
+                isExpanded: true,
                 initialValue: _proyecto,
                 decoration: const InputDecoration(labelText: 'Obra'),
-                items: [for (final p in proyectos) DropdownMenuItem(value: p.id, child: Text(p.nombre))],
+                items: [for (final p in proyectos) DropdownMenuItem(value: p.id, child: Text(overflow: TextOverflow.ellipsis, p.nombre))],
                 onChanged: (v) => setState(() => _proyecto = v),
               ),
               const SizedBox(height: 10),
               DropdownButtonFormField<String>(
+                isExpanded: true,
                 key: const ValueKey('material-solicitud'),
                 initialValue: _material,
                 decoration: const InputDecoration(labelText: 'Material'),
-                items: [for (final m in materiales) DropdownMenuItem(value: m.id, child: Text('${m.nombre} (${m.unidad})'))],
+                items: [for (final m in materiales) DropdownMenuItem(value: m.id, child: Text(overflow: TextOverflow.ellipsis, '${m.nombre} (${m.unidad})'))],
                 onChanged: (v) => setState(() => _material = v),
               ),
               const SizedBox(height: 10),

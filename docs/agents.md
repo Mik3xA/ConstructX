@@ -38,7 +38,9 @@ Cualquier IA que lea este repositorio **debe acatar estrictamente** las siguient
 - Generar el **UUID en la app** para pedidos y movimientos, y usar `SyncService.enviarOEncolar` para lo que deba funcionar sin señal.
 - Colores solo desde `core/theme/` (paleta ConstructX); nada de negro puro.
 - Reglas puras en `core/logic/reglas.dart` con pruebas en `test/unit/`.
-- Antes de entregar: `flutter analyze` sin issues y `flutter test` en verde; si cambia la API, también `tool/test_integracion.sh`.
+- `DropdownButtonFormField` siempre con `isExpanded: true` y textos con `overflow: TextOverflow.ellipsis` (pantallas angostas y letra grande).
+- Al reintentar un envío conservar el **mismo UUID**; solo generar uno nuevo tras un rechazo de negocio (4xx), nunca tras un error de red.
+- Antes de entregar: `flutter analyze` sin issues y `flutter test` en verde; si cambia la API o un flujo, también `tool/test_integracion.sh` y `tool/test_recorrido_web.sh`.
 
 ### Documentación
 - Actualizar `docs/*.md` cuando cambie el esquema, un endpoint, un evento o el flujo.

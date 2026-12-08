@@ -428,7 +428,7 @@ class _CatalogoPageState extends State<CatalogoPage> {
                   prefixIcon: const Icon(Icons.search),
                   suffixIcon: widget.busqueda == null
                       ? null
-                      : IconButton(icon: const Icon(Icons.close), onPressed: () => _ir(categoria: widget.categoria)),
+                      : IconButton(tooltip: 'Borrar búsqueda', icon: const Icon(Icons.close), onPressed: () => _ir(categoria: widget.categoria)),
                 ),
               ),
             ),
@@ -730,17 +730,19 @@ class _CarritoPageState extends State<CarritoPage> {
                 Text('Solo hay ${numero(f.disponible)} disponibles', style: TextStyle(color: context.cx.peligro, fontSize: 12.5, fontWeight: FontWeight.w700)),
               Row(children: [
                 IconButton(
+                  tooltip: 'Quitar uno',
                   visualDensity: VisualDensity.compact,
                   onPressed: () => _carrito.fijar(i.material, i.cantidad - 1),
                   icon: const Icon(Icons.remove_circle_outline),
                 ),
                 Text('${i.cantidad}', key: ValueKey('cantidad-${i.material.sku}'), style: const TextStyle(fontWeight: FontWeight.w800)),
                 IconButton(
+                  tooltip: 'Agregar uno',
                   visualDensity: VisualDensity.compact,
                   onPressed: () => _carrito.fijar(i.material, i.cantidad + 1),
                   icon: const Icon(Icons.add_circle_outline),
                 ),
-                Text(i.material.unidad, style: TextStyle(color: context.cx.textoSuave, fontSize: 12)),
+                Flexible(child: Text(i.material.unidad, overflow: TextOverflow.ellipsis, style: TextStyle(color: context.cx.textoSuave, fontSize: 12))),
               ]),
             ]),
           ),
@@ -1173,11 +1175,12 @@ class _ContactoPageState extends State<ContactoPage> {
               ),
               const SizedBox(height: 10),
               DropdownButtonFormField<String>(
+                isExpanded: true,
                 initialValue: _asunto,
                 decoration: const InputDecoration(labelText: 'Asunto'),
                 items: [
                   for (final a in const ['Cotización por volumen', 'Duda sobre un pedido', 'Facturación', 'Información general'])
-                    DropdownMenuItem(value: a, child: Text(a)),
+                    DropdownMenuItem(value: a, child: Text(overflow: TextOverflow.ellipsis, a)),
                 ],
                 onChanged: (v) => setState(() => _asunto = v!),
               ),

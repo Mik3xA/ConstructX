@@ -360,9 +360,10 @@ class _ProductosAdminPageState extends State<ProductosAdminPage> {
               TextField(controller: nombre, decoration: const InputDecoration(labelText: 'Nombre')),
               const SizedBox(height: 8),
               DropdownButtonFormField<String>(
+                isExpanded: true,
                 initialValue: categoria,
                 decoration: const InputDecoration(labelText: 'Categoría'),
-                items: [for (final x in Empresa.categorias) DropdownMenuItem(value: x, child: Text(x))],
+                items: [for (final x in Empresa.categorias) DropdownMenuItem(value: x, child: Text(overflow: TextOverflow.ellipsis, x))],
                 onChanged: (v) => set(() => categoria = v!),
               ),
               const SizedBox(height: 8),
@@ -483,6 +484,7 @@ class _UsuariosPageState extends State<UsuariosPage> {
               TextField(controller: email, decoration: const InputDecoration(labelText: 'Correo')),
               const SizedBox(height: 8),
               DropdownButtonFormField<Rol>(
+                isExpanded: true,
                 initialValue: rol,
                 decoration: const InputDecoration(labelText: 'Rol'),
                 items: const [

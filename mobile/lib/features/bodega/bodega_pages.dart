@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
+import '../../core/api/api_exception.dart';
 import '../../core/api/constructx_api.dart';
 import '../../core/logic/reglas.dart';
 import '../../core/models/modelos.dart';
@@ -62,17 +63,19 @@ class _FletesPageState extends State<FletesPage> {
             Text('${p.clienteNombre} · ${p.direccion}', style: TextStyle(color: c.cx.textoSuave)),
             const SizedBox(height: 12),
             DropdownButtonFormField<String>(
+              isExpanded: true,
               key: const ValueKey('chofer'),
               initialValue: chofer,
               decoration: const InputDecoration(labelText: 'Chofer'),
-              items: [for (final x in choferes) DropdownMenuItem(value: x, child: Text(x))],
+              items: [for (final x in choferes) DropdownMenuItem(value: x, child: Text(overflow: TextOverflow.ellipsis, x))],
               onChanged: (v) => set(() => chofer = v!),
             ),
             const SizedBox(height: 10),
             DropdownButtonFormField<String>(
+              isExpanded: true,
               initialValue: vehiculo,
               decoration: const InputDecoration(labelText: 'Unidad'),
-              items: [for (final x in vehiculos) DropdownMenuItem(value: x, child: Text(x))],
+              items: [for (final x in vehiculos) DropdownMenuItem(value: x, child: Text(overflow: TextOverflow.ellipsis, x))],
               onChanged: (v) => set(() => vehiculo = v!),
             ),
             const SizedBox(height: 10),
@@ -229,8 +232,7 @@ class _FletesPageState extends State<FletesPage> {
             Text('${p.chofer} · ${p.vehiculo}', style: TextStyle(color: context.cx.textoSuave, fontSize: 12.5)),
           const SizedBox(height: 8),
           Row(children: [
-            Text(mxn(p.total), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-            const Spacer(),
+            Expanded(child: Text(mxn(p.total), overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
             if (siguiente == EstadoPedido.enRuta)
               FilledButton(key: ValueKey('despachar-${p.folio}'), onPressed: () => _despachar(p), child: const Text('Despachar'))
             else if (siguiente == EstadoPedido.entregado)
@@ -399,7 +401,9 @@ class _MovimientoState extends State<_Movimiento> {
       setState(() {
         _error = mensajeDeError(e);
         _enviando = false;
-        _uuid = null; // rechazo de negocio (p. ej. sin stock): el siguiente intento es otro movimiento
+        // Rechazo de negocio (4xx, p. ej. sin stock): el servidor no guardó nada y el siguiente intento es otro
+        // movimiento. Sin señal o error del servidor: pudo haberse aplicado, así que se reintenta con el MISMO UUID.
+        if (e is ApiException && e.status >= 400 && e.status < 500) _uuid = null;
       });
     }
   }
@@ -418,12 +422,13 @@ class _MovimientoState extends State<_Movimiento> {
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
+            isExpanded: true,
             key: const ValueKey('material-mov'),
             initialValue: _material,
             decoration: const InputDecoration(labelText: 'Material'),
             items: [
               for (final i in widget.inventario)
-                DropdownMenuItem(value: i.material.id, child: Text('${i.material.nombre} — ${numero(i.stockActual)} ${i.material.unidad}')),
+                DropdownMenuItem(value: i.material.id, child: Text(overflow: TextOverflow.ellipsis, '${i.material.nombre} — ${numero(i.stockActual)} ${i.material.unidad}')),
             ],
             onChanged: (v) => setState(() => _material = v),
           ),
@@ -432,9 +437,10 @@ class _MovimientoState extends State<_Movimiento> {
             FutureBuilder(
               future: _proyectos,
               builder: (c, s) => DropdownButtonFormField<String>(
+                isExpanded: true,
                 initialValue: _proyecto,
                 decoration: const InputDecoration(labelText: 'Obra destino'),
-                items: [for (final p in s.data ?? <Proyecto>[]) DropdownMenuItem(value: p.id, child: Text(p.nombre))],
+                items: [for (final p in s.data ?? <Proyecto>[]) DropdownMenuItem(value: p.id, child: Text(overflow: TextOverflow.ellipsis, p.nombre))],
                 onChanged: (v) => setState(() => _proyecto = v),
               ),
             ),

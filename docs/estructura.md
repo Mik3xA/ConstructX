@@ -43,7 +43,7 @@ constructx/
 │   │   ├── core/             # api/, models/, logic/ (reglas puras), services/ (auth, carrito, socket, sync offline), theme/, data/
 │   │   └── features/         # tienda/, auth/, cliente/, residente/, bodega/, admin/, comun/
 │   ├── test/                 # unit/, widget/ (app completa con backend simulado), integracion/ (backend real)
-│   ├── tool/test_integracion.sh
+│   ├── tool/                 # test_integracion.sh (backend real) y test_recorrido_web.sh (tour con la app real)
 │   └── pubspec.yaml
 │
 ├── e2e/                      # Pruebas end-to-end con Playwright (levantan backend + frontend)
@@ -53,6 +53,7 @@ constructx/
 │   ├── estructura.md         # Este archivo
 │   ├── flujo_negocio.md      # Ciclo de vida de materiales, pedidos y algoritmo auditor
 │   ├── tour_pruebas.md       # Guía paso a paso para demostrar todo el sistema
+│   ├── tutorial_app.md       # Tutorial completo de la app Flutter con datos de prueba
 │   └── api.md                # Endpoints REST y eventos de Socket.io
 │
 ├── .gitignore

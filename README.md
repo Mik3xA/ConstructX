@@ -62,6 +62,8 @@ flutter run            # emulador Android (usa http://10.0.2.2:3000) o -d chrome
 
 Para un teléfono físico: `flutter run --dart-define=API_URL=http://<IP-de-tu-PC>:3000`. Detalles y pruebas en [`mobile/README.md`](mobile/README.md).
 
+👉 **Tutorial completo de la app, con los datos a capturar en cada paso:** [`docs/tutorial_app.md`](docs/tutorial_app.md)
+
 ## Correos (recibos)
 
 Sin configurar SMTP, los recibos **no se envían**: se guardan como HTML en `backend/correos/recibo-<folio>.html` para que los abras en el navegador. Para enviarlos de verdad, llena en `backend/.env`:
@@ -77,11 +79,13 @@ MAIL_FROM=ConstructX <ventas@tu-dominio.mx>
 ## Pruebas
 
 ```bash
-# App Flutter: análisis + 44 pruebas (unitarias y de pantallas) + 8 de integración con el backend real
+# App Flutter: análisis + 54 pruebas (lógica y pantallas) + 8 de integración con el backend real
+# + el tour completo con la app real en el navegador (19 pasos, 4 roles a la vez)
 cd mobile
 flutter analyze
 flutter test
 tool/test_integracion.sh
+tool/test_recorrido_web.sh
 ```
 
 ```bash
@@ -114,7 +118,8 @@ npm test
 - [`docs/estructura.md`](docs/estructura.md) — estructura de carpetas
 - [`docs/flujo_negocio.md`](docs/flujo_negocio.md) — ciclo de materiales, pedidos de flete y auditor
 - [`docs/api.md`](docs/api.md) — endpoints REST y eventos de Socket.io
-- [`docs/tour_pruebas.md`](docs/tour_pruebas.md) — tour de pruebas paso a paso
+- [`docs/tour_pruebas.md`](docs/tour_pruebas.md) — tour de pruebas paso a paso (página web)
+- [`docs/tutorial_app.md`](docs/tutorial_app.md) — tutorial completo de la app Flutter con datos de prueba
 
 ## Fotografías
 
