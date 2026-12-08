@@ -10,6 +10,7 @@ cd "$(dirname "$0")/.."
 
 : "${API_URL:?Falta la variable API_URL en Netlify (la dirección del backend en Render, p. ej. https://constructx-api.onrender.com)}"
 API_URL="${API_URL%/}"   # sin "/" final
+API_URL="${API_URL%/api}" # sin "/api" final: la app lo agrega sola
 FLUTTER_VERSION="${FLUTTER_VERSION:-3.50.2}"
 
 if ! command -v flutter >/dev/null 2>&1; then

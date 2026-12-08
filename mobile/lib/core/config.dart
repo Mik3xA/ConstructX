@@ -10,12 +10,15 @@ class Config {
   static const String _definida = String.fromEnvironment('API_URL');
 
   static String get servidor {
-    if (_definida.isNotEmpty) return _definida;
+    if (_definida.isNotEmpty) return limpiar(_definida);
     if (!kIsWeb && defaultTargetPlatform == TargetPlatform.android) return 'http://10.0.2.2:3000';
     return 'http://localhost:3000';
   }
 
   static String get api => '$servidor/api';
+
+  /// Acepta la dirección con o sin "/" o "/api" al final (evita pedir /api/api/...).
+  static String limpiar(String url) => url.trim().replaceFirst(RegExp(r'/+$'), '').replaceFirst(RegExp(r'/api$'), '');
 
   /// Cada cuánto se intenta enviar la cola offline.
   static const Duration intervaloSync = Duration(seconds: 20);
