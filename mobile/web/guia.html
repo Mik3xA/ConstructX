@@ -95,6 +95,36 @@ pre{background:#1f1812;color:#ffe9d6;border-radius:10px;padding:14px;overflow-x:
 .end h2{color:#fff}
 .end p{max-width:40em}
 .small{font-size:15px;color:var(--soft)}
+.rc{--rol:var(--or)}
+.r-v{--rol:light-dark(#6a5a4d,#c3b4a6)}.r-c{--rol:var(--or)}.r-b{--rol:light-dark(#9a5f00,#f2b14c)}.r-r{--rol:light-dark(#4f6d12,#a9cf5a)}.r-a{--rol:light-dark(#3b2f2a,#e9ddd2)}
+.rchip{display:inline-block;font-weight:700;font-size:14px;border-radius:999px;padding:1px 10px;border:2px solid var(--rol);color:var(--rol);white-space:nowrap}
+.tour{display:grid;gap:20px}
+@media(min-width:820px){.tour{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.acc{border:2px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.acc>header{background:var(--rol);color:var(--bg);padding:16px 20px}
+.acc>header h3{font-size:30px}
+.acc>header p{margin:.2em 0 0;font-size:16px;opacity:.92}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;padding:12px 20px;background:var(--panel);border-bottom:1px solid var(--line)}
+.tabs span{font-weight:700;font-size:14px;padding:6px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.acc dl{margin:0;padding:6px 20px 18px}
+.acc dt{font-family:"Barlow Condensed",sans-serif;font-size:23px;margin-top:12px;color:var(--rol)}
+.acc dd{margin:2px 0 0;font-size:16px}
+.story{display:grid;gap:28px}
+@media(min-width:900px){.story{grid-template-columns:minmax(0,7fr) minmax(0,5fr);align-items:start}.story aside{position:sticky;top:120px}}
+.ruta{list-style:none;margin:0;padding:0;position:relative}
+.ruta li{position:relative;display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding-bottom:22px}
+.ruta li::after{content:"";position:absolute;left:25px;top:52px;bottom:0;width:6px;background:var(--rol);opacity:.35;border-radius:3px}
+.ruta li:last-child::after{display:none}
+.ruta .hora{width:56px;height:56px;border-radius:50%;background:var(--rol);color:var(--bg);font:700 28px/56px "Barlow Condensed",sans-serif;text-align:center}
+.ruta h3{font-size:25px;margin-top:4px}
+.ruta p{margin:.25em 0 .4em;font-size:16px}
+.ruta a{font-weight:700;color:var(--or);font-size:15px}
+.regla{background:var(--panel);border:2px solid var(--or);border-radius:16px;padding:20px}
+.regla .eq{font:700 22px/1.3 "Barlow Condensed",sans-serif;margin:.4em 0}
+.meter{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:6px 10px;align-items:center;font-size:15px;margin-top:12px}
+.meter i{display:block;height:16px;border-radius:8px;background:var(--rol)}
+.meter .track{background:var(--bg);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.mission header .who{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 @media(max-width:600px){body{font-size:17px}.mission .body{padding:4px 14px 16px}.mission header{padding:14px}.help td,.help th{padding:8px 6px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0;width:auto!important}}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
@@ -105,7 +135,7 @@ pre{background:#1f1812;color:#ffe9d6;border-radius:10px;padding:14px;overflow-x:
   <div class="wrap">
     <div>
       <h1>Guía fácil de ConstructX</h1>
-      <p>La tienda de material de construcción en tu teléfono. Sigue los pasos en orden, uno por uno. No necesitas saber de computadoras.</p>
+      <p>La tienda de material de construcción en tu teléfono. Aquí aprendes qué hace cada cuenta, cómo trabajan juntas y cómo probarlo todo paso a paso. No necesitas saber de computadoras.</p>
       <span class="tag">Gratis · iPhone, Android y computadora</span>
     </div>
     <div class="phones" aria-label="Cómo poner ConstructX en tu iPhone, en 3 pasos">
@@ -153,6 +183,59 @@ pre{background:#1f1812;color:#ffe9d6;border-radius:10px;padding:14px;overflow-x:
     <div class="grid2" style="margin-top:20px">
       <div class="card"><h3>Para entrar</h3><ol class="steps"><li><p class="do">Toca <b>Cuenta</b> (abajo a la derecha) y luego <b>Ingresar</b>.</p></li><li><p class="do">Escribe el <b>correo</b> de la persona y la <b>contraseña</b>.</p></li><li><p class="do">Toca <b>Entrar</b>.</p></li></ol></div>
       <div class="card"><h3>Para ver cosas en vivo</h3><p style="margin:.4em 0 0">Algunas misiones necesitan <b>dos pantallas</b> a la vez: tu teléfono (<b>Pantalla A</b>) y otro teléfono o la computadora (<b>Pantalla B</b>). En la computadora puedes usar una ventana de incógnito con <b>Ctrl + Shift + N</b>. Cada pantalla tiene su propia sesión.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="band" id="recorrido" style="padding-top:0">
+  <div class="wrap">
+    <h2>Recorrido por cada cuenta</h2>
+    <p>Cada cuenta tiene su propia barra de botones abajo. Aquí está qué hay en cada botón y para qué sirve.</p>
+    <div class="tour">
+      <article class="acc r-c"><header><h3>Cliente</h3><p>Compra material y lo recibe en su obra. Sin cuenta también puede ver la tienda y armar su carrito.</p></header>
+        <div class="tabs"><span>Inicio</span><span>Catálogo</span><span>Carrito</span><span>Mi cuenta</span></div>
+        <dl><dt>Inicio</dt><dd>Ofertas en el carrusel, las 5 categorías, los más vendidos y cómo pedir un flete en 4 pasos.</dd>
+        <dt>Catálogo</dt><dd>Los 13 materiales con su dibujo y precio. Busca por nombre, filtra por categoría y ordena. Toca uno para ver su ficha y elegir cuántos.</dd>
+        <dt>Carrito</dt><dd>Sube o baja cantidades. Calcula el flete solo: $450 + 3 % de la compra, y <b>gratis desde $25,000</b>. Ahí creas tu cuenta y confirmas el pedido.</dd>
+        <dt>Mi cuenta</dt><dd>Tus pedidos con su folio y su camino en vivo (Recibido, En ruta, Entregado), volver a pedir, tu perfil y contraseña, contacto, nosotros y preguntas frecuentes.</dd></dl></article>
+      <article class="acc r-b"><header><h3>Bodeguero</h3><p>Prepara los pedidos, manda los camiones y cuida que no falte material en el almacén.</p></header>
+        <div class="tabs"><span>Fletes</span><span>Inventario</span><span>Solicitudes</span><span>Cuenta</span></div>
+        <dl><dt>Fletes</dt><dd>Los pedidos llegan solos, con aviso, sin recargar. Pestañas por estado. <b>Despachar</b> pide chofer, unidad y fecha; luego <b>Marcar entregado</b>.</dd>
+        <dt>Inventario</dt><dd>Cuánto hay de cada material. Etiqueta roja <b>Reordenar</b> cuando baja del mínimo. Registra entradas de proveedor, envíos a obra y cambia el punto de reorden.</dd>
+        <dt>Solicitudes</dt><dd>Lo que pide la gente de la obra. <b>Aprobar y enviar</b> descuenta del almacén; <b>Rechazar</b> pide un motivo. Si no alcanza, aprobar sale en gris.</dd>
+        <dt>Cuenta</dt><dd>Avisos en vivo, tema claro u oscuro y cerrar sesión.</dd></dl></article>
+      <article class="acc r-r"><header><h3>Residente de obra</h3><p>Está en la construcción. Anota cuánto material se usa y cuánto avanzó la obra, aunque no haya señal.</p></header>
+        <div class="tabs"><span>Campo</span><span>Solicitudes</span><span>Cuenta</span></div>
+        <dl><dt>Campo</dt><dd>La obra, la fase y la tarea del día. Escribe el material usado y mueve la barra de <b>avance real</b>. Si se usa más material del que avanzó la obra, sale un aviso rojo antes de enviar.</dd>
+        <dt>Solicitudes</dt><dd>Pide material a la bodega (obra, material, cantidad y notas) y mira si quedó Pendiente, Aprobada o Rechazada con su motivo.</dd>
+        <dt>Cuenta</dt><dd>Muestra cuántos reportes esperan señal (un número rojo) y el botón <b>Sincronizar</b>. Al volver la señal se envían solos, sin duplicarse.</dd></dl></article>
+      <article class="acc r-a"><header><h3>Administradora</h3><p>La jefa. Ve todo el negocio y decide precios, productos y quién trabaja en la app.</p></header>
+        <div class="tabs"><span>Dashboard</span><span>Fletes</span><span>Reportes</span><span>Gestión</span><span>Cuenta</span></div>
+        <dl><dt>Dashboard</dt><dd>Ventas del mes, fletes pendientes, avance de la obra, <b>alertas de desviación</b> (posible merma o robo) y pedidos recientes.</dd>
+        <dt>Fletes</dt><dd>Los mismos pedidos que ve la bodega, para revisar cómo van.</dd>
+        <dt>Reportes</dt><dd>Gráfica de ventas de 7, 14 o 30 días y los materiales más vendidos.</dd>
+        <dt>Gestión</dt><dd><b>Productos y precios</b>: cambiar precio, mostrar u ocultar en tienda, crear producto. <b>Usuarios</b>: clientes y equipo, desactivar o dar de alta empleados. <b>Mensajes de contacto</b> de la tienda.</dd></dl></article>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="historia" style="padding-top:0">
+  <div class="wrap">
+    <h2>La historia de un pedido, en orden</h2>
+    <p>Así trabajan las 4 cuentas juntas. Las misiones de abajo siguen este mismo orden, así que al terminarlas habrás visto el ciclo completo.</p>
+    <div class="story">
+      <ol class="ruta" id="ruta"></ol>
+      <aside class="regla">
+        <h3>La regla de la alerta naranja</h3>
+        <p class="eq">Material usado % &gt; Avance de obra % + 5</p>
+        <p style="margin:0;font-size:16px">Si la obra usó mucho más material del que avanzó, algo pasa: desperdicio o robo. La administradora recibe una alerta naranja. Cuando el avance alcanza al consumo, la alerta se quita sola.</p>
+        <div class="meter">
+          <span>Varilla usada</span><span class="track"><i class="r-c" style="width:30%"></i></span><b>30 %</b>
+          <span>Avance de obra</span><span class="track"><i class="r-r" style="width:20%"></i></span><b>20 %</b>
+        </div>
+        <p class="small" style="margin-bottom:0">Ejemplo de la misión 7: 30 % contra 20 % es una diferencia de 10, mayor que 5, así que sale la alerta. En la misión 9 el avance sube a 30 % y desaparece.</p>
+      </aside>
     </div>
   </div>
 </section>
@@ -285,8 +368,23 @@ const H=[
  ['Un botón no responde','Espera a que se quite el aviso de abajo o desliza la pantalla hacia arriba.']];
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
 const campo=v=>`<span class="type"><span class="field">${esc(v)}</span><button class="copy" type="button">Copiar</button></span>`;
+const ROL={v:['Visitante','r-v'],c:['Cliente','r-c'],b:['Bodeguero','r-b'],r:['Residente','r-r'],a:['Administradora','r-a']};
+const chip=k=>`<span class="rchip ${ROL[k][1]}">${ROL[k][0]}</span>`;
+const MR=[['v'],['v'],['v','c','b'],['c'],['b','c'],['b'],['r','b'],['a'],['r','a'],['c']];
+const RUTA=[
+ ['c','El cliente arma su carrito','Pasea por la tienda sin cuenta, elige material y ve el flete calculado.',[1,2]],
+ ['c','Crea su cuenta y pide','Con su dirección de obra confirma el pedido. Recibe un folio y su recibo.',[3]],
+ ['b','La bodega lo recibe en vivo','Sin recargar aparece el aviso del pedido nuevo. El inventario ya se descontó.',[3]],
+ ['b','Sale el camión','La bodega lo despacha con chofer y unidad; el cliente ve En ruta al instante y luego Entregado.',[5]],
+ ['b','El almacén se mantiene','Entradas de proveedor, envíos a obra y aviso de Reordenar cuando algo baja del mínimo.',[6]],
+ ['r','En la obra se reporta el consumo','El residente anota el material usado, aun sin señal; se envía al volver la conexión.',[7]],
+ ['r','La obra pide más material','El residente hace una solicitud; la bodega la aprueba o la rechaza con motivo.',[7]],
+ ['a','La jefa revisa todo','Ve la alerta naranja, ventas, precios, productos, usuarios y mensajes.',[8]],
+ ['r','La alerta se corrige sola','Cuando el avance real alcanza al consumo, la alerta desaparece del panel.',[9]],
+ ['c','El cliente vuelve a comprar','Repite un pedido, edita su perfil y con $25,000 o más el flete es gratis.',[10]]];
+document.getElementById('ruta').innerHTML=RUTA.map((r,i)=>`<li class="${ROL[r[0]][1]}"><span class="hora">${i+1}</span><div>${chip(r[0])}<h3>${r[1]}</h3><p>${r[2]}</p>${r[3].map(n=>`<a href="#mision-${n}">Misión ${n}</a>`).join(' · ')}</div></li>`).join('');
 document.getElementById('roles').innerHTML=R.map(r=>`<div class="role"><h3>${r[0]}</h3><p>${r[1]}</p>${campo(r[2])}</div>`).join('');
-document.getElementById('misiones').innerHTML=M.map((m,k)=>`<article class="mission" id="mision-${k+1}"><header><h3><span>Misión ${k+1}</span> · ${m.t}</h3><button class="done-btn" type="button" data-k="${k}" aria-pressed="false">La terminé</button></header><div class="body">${m.i?`<p class="intro">${m.i}</p>`:''}<ol class="steps">${m.s.map(p=>`<li><div><p class="do">${p[0]}</p>${p[1]?campo(p[1]):''}${p[2]?`<div class="see"><b>Verás:</b> ${p[2]}</div>`:''}</div></li>`).join('')}</ol>${m.n?`<p class="tip">${m.n}</p>`:''}</div></article>`).join('');
+document.getElementById('misiones').innerHTML=M.map((m,k)=>`<article class="mission" id="mision-${k+1}"><header><div><h3><span>Misión ${k+1}</span> · ${m.t}</h3><div class="who">${MR[k].map(chip).join('')}</div></div><button class="done-btn" type="button" data-k="${k}" aria-pressed="false">La terminé</button></header><div class="body">${m.i?`<p class="intro">${m.i}</p>`:''}<ol class="steps">${m.s.map(p=>`<li><div><p class="do">${p[0]}</p>${p[1]?campo(p[1]):''}${p[2]?`<div class="see"><b>Verás:</b> ${p[2]}</div>`:''}</div></li>`).join('')}</ol>${m.n?`<p class="tip">${m.n}</p>`:''}</div></article>`).join('');
 document.getElementById('nav').innerHTML=M.map((m,k)=>`<a href="#mision-${k+1}" id="nav-${k}">${k+1}. ${m.t.split(/[,:!]/)[0]}</a>`).join('');
 document.getElementById('ayuda').innerHTML=H.map(h=>`<tr><td data-l="Lo que ves">${h[0]}</td><td data-l="Qué hacer">${h[1]}</td></tr>`).join('');
 let hechas=[];
