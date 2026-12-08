@@ -30,6 +30,8 @@ flutter pub get
 | Navegador (Chrome) | `flutter run -d chrome` | `http://localhost:3000` |
 | **Teléfono físico** | `flutter run --dart-define=API_URL=http://<IP-de-tu-PC>:3000` | Tu PC en la misma red Wi-Fi |
 
+> **iPhone/Android sin cable (por Wi-Fi):** compila la web con `flutter build web --dart-define=API_URL=http://<IP-de-tu-PC>:3000` y sírvela con `python3 -m http.server 8080 --bind 0.0.0.0 --directory build/web`; en el teléfono abre `http://<IP-de-tu-PC>:8080`. En desarrollo el backend acepta orígenes de la red local (192.168.x.x, 10.x.x.x, 172.16–31.x.x).
+
 > Para un teléfono físico: tu computadora y el teléfono deben estar en la misma red, y usa la IP local de tu PC (p. ej. `192.168.1.50`). Las compilaciones de prueba (debug/profile) ya permiten HTTP; para publicar en tienda usa un backend con HTTPS.
 
 Cuentas de prueba (contraseña `ConstructX123!`): `cliente@`, `admin@`, `bodega@`, `residente@constructx.mx`. En la pantalla de acceso hay botones que llenan cada cuenta.
@@ -59,7 +61,7 @@ Tutorial manual paso a paso con los datos a capturar: [`docs/tutorial_app.md`](.
 
 ## Publicar como app de iPhone (gratis)
 
-Netlify compila esta carpeta con `tool/netlify_build.sh` (necesita la variable `API_URL`, p. ej. `https://constructx-api.onrender.com/api`) y publica `build/web` como PWA. En el iPhone: Safari → Compartir → Agregar a pantalla de inicio. Al arrancar, `ApiClient.despertar()` hace ping a `/api/health` para despertar el servidor gratuito, y cada petición tiene un límite de 30 s con un mensaje claro. Guía completa: [`docs/publicar_gratis.md`](../docs/publicar_gratis.md). La guía visual para usuarios queda en `/guia.html`.
+Netlify compila esta carpeta con `tool/netlify_build.sh` (necesita la variable `API_URL`, p. ej. `https://constructx-api.onrender.com`, **sin** `/api` al final) y publica `build/web` como PWA. En el iPhone: Safari → Compartir → Agregar a pantalla de inicio. Al arrancar, `ApiClient.despertar()` hace ping a `/api/health` para despertar el servidor gratuito, y cada petición tiene un límite de 30 s con un mensaje claro. Guía completa: [`docs/publicar_gratis.md`](../docs/publicar_gratis.md). La guía visual para usuarios queda en `/guia.html`.
 
 ## Estructura
 

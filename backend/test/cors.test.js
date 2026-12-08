@@ -18,3 +18,13 @@ test('CORS: localhost solo fuera de producción', () => {
   assert.equal(crearValidador('', true)('http://localhost:5400'), false);
   assert.equal(crearValidador('http://localhost:5400', true)('http://localhost:5400'), true);
 });
+
+test('CORS: red local (Wi-Fi) solo fuera de producción', () => {
+  const dev = crearValidador('', false);
+  assert.equal(dev('http://192.168.1.50:8080'), true);
+  assert.equal(dev('http://10.0.0.7:8080'), true);
+  assert.equal(dev('http://172.20.10.2:8080'), true, 'hotspot del iPhone');
+  assert.equal(dev('http://172.32.0.1:8080'), false, 'fuera del rango privado');
+  assert.equal(dev('http://192.168.1.50.evil.com'), false);
+  assert.equal(crearValidador('', true)('http://192.168.1.50:8080'), false);
+});

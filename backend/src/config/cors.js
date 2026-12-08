@@ -8,7 +8,8 @@
  */
 const { CORS_ORIGIN, NODE_ENV } = require('./env');
 
-const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+// Fuera de producción: localhost y la red de casa/oficina (para probar desde el teléfono por Wi-Fi).
+const LOCAL = /^http:\/\/(localhost|127\.0\.0\.1|192\.168\.\d{1,3}\.\d{1,3}|10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3})(:\d+)?$/;
 
 /** Convierte "https://*.netlify.app" en una expresión que solo acepta un subdominio (sin "/" ni ":"). */
 function aPatron(origen) {
