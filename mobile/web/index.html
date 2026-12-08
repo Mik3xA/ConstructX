@@ -21,7 +21,9 @@
 
   <title>ConstructX</title>
   <style>
-    html, body { margin: 0; height: 100%; background: #F7F3ED; }
+    html, body { margin: 0; height: 100%; background: #F7F3ED; overflow: hidden; }
+    /* La app ocupa la ventana menos --reserva: el alto de un sello fijo abajo (Netlify). */
+    #app { position: fixed; top: 0; left: 0; right: 0; bottom: var(--reserva, 0px); }
     @media (prefers-color-scheme: dark) { html, body { background: #121212; } #cargando p { color: #F1ECE4; } }
     #cargando {
       position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -35,6 +37,7 @@
   </style>
 </head>
 <body>
+  <div id="app"></div>
   <div id="cargando">
     <img src="icons/apple-touch-icon.png" alt="">
     <p>Cargando ConstructX…</p>
@@ -46,6 +49,37 @@
       var c = document.getElementById('cargando');
       if (c) { c.style.opacity = '0'; setTimeout(function () { c.remove(); }, 300); }
     });
+  </script>
+  <script>
+    // Si el hosting agrega algo fijo en la parte de abajo (el sello "Powered by Netlify"),
+    // subimos la app para que no tape la barra de Inicio · Catálogo · Carrito · Cuenta.
+    // Si el sello se cierra o se desactiva, la app vuelve a ocupar toda la pantalla.
+    (function () {
+      var raiz = document.documentElement, app = document.getElementById('app');
+      function ajeno(el) {
+        return el !== app && el.id !== 'cargando' && !app.contains(el) && !/^(SCRIPT|STYLE|LINK|FLT-|FLUTTER-)/.test(el.tagName);
+      }
+      function medir() {
+        var alto = window.innerHeight, reserva = 0;
+        Array.prototype.forEach.call(document.body.children, function (hijo) {
+          if (!ajeno(hijo)) return;
+          [hijo].concat(Array.prototype.slice.call(hijo.querySelectorAll('*'))).forEach(function (el) {
+            var css = getComputedStyle(el);
+            if (css.position !== 'fixed' || css.display === 'none' || css.visibility === 'hidden') return;
+            var r = el.getBoundingClientRect();
+            if (r.height > 0 && r.width > 0 && r.top > alto / 2 && r.top < alto) reserva = Math.max(reserva, alto - r.top + 6);
+          });
+        });
+        raiz.style.setProperty('--reserva', Math.min(reserva, 120) + 'px');
+      }
+      new MutationObserver(function (cambios) {
+        if (cambios.some(function (c) { return !app.contains(c.target); })) requestAnimationFrame(medir);
+      })
+        .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+      window.addEventListener('resize', medir);
+      window.addEventListener('load', medir);
+      setInterval(medir, 3000);
+    })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>

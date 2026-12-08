@@ -43,8 +43,9 @@ constructx/
 │   │   ├── core/             # api/, models/, logic/ (reglas puras), services/ (auth, carrito, socket, sync offline), theme/, data/
 │   │   └── features/         # tienda/, auth/, cliente/, residente/, bodega/, admin/, comun/
 │   ├── test/                 # unit/, widget/ (app completa con backend simulado), integracion/ (backend real)
-│   ├── tool/                 # test_integracion.sh, test_recorrido_web.sh y netlify_build.sh (compilación en Netlify)
-│   ├── web/                  # index.html (PWA + pantalla de carga), manifest, íconos y guia.html (guía visual)
+│   ├── assets/               # materiales/ (ilustración de cada producto) y banners/ (inicio y categorías)
+│   ├── tool/                 # test_integracion.sh, test_recorrido_web.sh, netlify_build.sh e ilustraciones/ (genera los PNG)
+│   ├── web/                  # index.html (PWA, pantalla de carga, espacio para el sello de Netlify), flutter_bootstrap.js, manifest, íconos y guia.html
 │   └── pubspec.yaml
 │
 ├── e2e/                      # Pruebas end-to-end con Playwright (levantan backend + frontend)
