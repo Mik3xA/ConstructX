@@ -34,13 +34,14 @@ function aplicarEsquema() {
 aplicarEsquema();
 
 /**
- * Migración de datos (idempotente): las bases creadas antes usaban enlaces de descarga de
- * Unsplash que no funcionan como imagen directa. Se reemplazan por las fotos actuales.
+ * Migración de datos (idempotente): las bases creadas antes usaban fotos de internet
+ * (Unsplash, LoremFlickr) que no correspondían al material. Se reemplazan por las
+ * ilustraciones propias. Las URL que haya puesto el administrador no se tocan.
  */
 function migrarFotos() {
   const { urlFoto } = require('./fotos');
   const viejos = db
-    .prepare("SELECT id, codigo_sku FROM catalogo_materiales WHERE imagen_url LIKE 'https://unsplash.com/photos/%/download%'")
+    .prepare("SELECT id, codigo_sku FROM catalogo_materiales WHERE imagen_url LIKE 'https://unsplash.com/photos/%/download%' OR imagen_url LIKE 'https://loremflickr.com/%'")
     .all();
   const upd = db.prepare('UPDATE catalogo_materiales SET imagen_url = ?, updated_at = ? WHERE id = ?');
   const t = new Date().toISOString();

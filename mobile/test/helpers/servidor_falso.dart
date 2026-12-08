@@ -25,7 +25,7 @@ class ServidorFalso {
 
   static final List<Map<String, dynamic>> materiales = [
     {'id': 'm-cem', 'codigo_sku': 'CEM-50KG', 'nombre': 'Cemento gris CPC 30R', 'unidad': 'bulto', 'categoria': 'Cementantes',
-      'descripcion': 'Saco de 50 kg', 'precio_unitario': 245, 'imagen_url': 'https://loremflickr.com/800/600/cement?lock=1', 'vendidos': 120},
+      'descripcion': 'Saco de 50 kg', 'precio_unitario': 245, 'imagen_url': '/materiales/cem-50kg.png', 'vendidos': 120},
     {'id': 'm-var', 'codigo_sku': 'VAR-3/8', 'nombre': 'Varilla corrugada 3/8"', 'unidad': 'pieza', 'categoria': 'Acero',
       'descripcion': 'Pieza de 12 m', 'precio_unitario': 168, 'imagen_url': null, 'vendidos': 80},
     {'id': 'm-gra', 'codigo_sku': 'GRA-M3', 'nombre': 'Grava 3/4"', 'unidad': 'm3', 'categoria': 'Agregados',

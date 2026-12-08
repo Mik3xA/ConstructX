@@ -38,7 +38,7 @@ class ProductoCard extends StatelessWidget {
           AspectRatio(
             aspectRatio: 4 / 3,
             child: Stack(fit: StackFit.expand, children: [
-              Opacity(opacity: agotado ? 0.5 : 1, child: FotoRed(url: m.imagenUrl, semilla: m.sku, icono: iconoCategoria(m.categoria))),
+              Opacity(opacity: agotado ? 0.5 : 1, child: FotoRed(url: m.imagenUrl, semilla: m.sku, categoria: m.categoria, icono: iconoCategoria(m.categoria))),
               if (etiqueta != null)
                 Positioned(
                   left: 8,
@@ -505,7 +505,7 @@ class _ProductoPageState extends State<ProductoPage> {
           final p = d.producto;
           final agotado = p.disponibilidad == Disponibilidad.agotado;
           return ListView(padding: EdgeInsets.zero, children: [
-            AspectRatio(aspectRatio: 16 / 11, child: FotoRed(url: p.imagenUrl, semilla: p.sku, icono: iconoCategoria(p.categoria))),
+            AspectRatio(aspectRatio: 16 / 11, child: FotoRed(url: p.imagenUrl, semilla: p.sku, categoria: p.categoria, icono: iconoCategoria(p.categoria))),
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -719,7 +719,7 @@ class _CarritoPageState extends State<CarritoPage> {
         child: Row(children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(10),
-            child: SizedBox(width: 64, height: 64, child: FotoRed(url: i.material.imagenUrl, semilla: i.material.sku, icono: iconoCategoria(i.material.categoria))),
+            child: SizedBox(width: 64, height: 64, child: FotoRed(url: i.material.imagenUrl, semilla: i.material.sku, categoria: i.material.categoria, icono: iconoCategoria(i.material.categoria))),
           ),
           const SizedBox(width: 10),
           Expanded(

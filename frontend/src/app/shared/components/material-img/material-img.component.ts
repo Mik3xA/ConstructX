@@ -1,5 +1,5 @@
 import { Component, Input, OnChanges } from '@angular/core';
-import { picsum } from '../../../core/data/imagenes';
+import { PRODUCTO_CATEGORIA, resolverImagen } from '../../../core/data/imagenes';
 
 const RESPALDO: Record<string, string> = {
   Cementantes: 'assets/materiales/cementantes.svg',
@@ -9,9 +9,9 @@ const RESPALDO: Record<string, string> = {
 };
 
 /**
- * Foto del producto.
- * Cadena de respaldo: foto del catálogo (foto real por palabra clave) → foto real aleatoria
- * (Picsum, estable por producto) → ilustración local (solo si no hay internet).
+ * Imagen del producto.
+ * Cadena de respaldo: imagen del catálogo (ilustración local o URL del administrador) →
+ * ilustración representativa de la categoría → dibujo sencillo.
  */
 @Component({
   selector: 'cx-material-img',
@@ -59,7 +59,7 @@ export class MaterialImgComponent implements OnChanges {
   private candidatos: string[] = [];
 
   ngOnChanges(): void {
-    this.candidatos = [this.url ?? '', picsum(this.alt || this.categoria, 800, 600), RESPALDO[this.categoria] ?? 'assets/materiales/general.svg'].filter(
+    this.candidatos = [resolverImagen(this.url), PRODUCTO_CATEGORIA[this.categoria] ?? '', RESPALDO[this.categoria] ?? 'assets/materiales/general.svg'].filter(
       Boolean,
     );
     this.cargada = false;
@@ -71,7 +71,7 @@ export class MaterialImgComponent implements OnChanges {
     const proximo = this.candidatos.shift();
     if (!proximo) return;
     this.cargada = false;
-    this.enIlustracion = !proximo.startsWith('http');
+    this.enIlustracion = proximo.endsWith('.svg');
     this.src = proximo;
   }
 }

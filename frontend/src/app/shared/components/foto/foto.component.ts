@@ -1,5 +1,4 @@
 import { Component, Input, OnChanges } from '@angular/core';
-import { picsum } from '../../../core/data/imagenes';
 
 /**
  * Fotografía de ambientación (banners, secciones).
@@ -43,7 +42,7 @@ export class FotoComponent implements OnChanges {
   private candidatos: string[] = [];
 
   ngOnChanges(): void {
-    this.candidatos = [this.foto, picsum(this.alt || this.foto, 1600, 1000)].filter(Boolean);
+    this.candidatos = [this.foto].filter(Boolean);
     this.cargada = false;
     this.src = this.candidatos.shift() ?? '';
   }

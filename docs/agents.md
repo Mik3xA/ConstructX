@@ -127,3 +127,9 @@ El tema sigue `prefers-color-scheme` y el usuario puede fijarlo con el toggle (`
 - **Cliente**: `/mi-cuenta` (pedidos y perfil).
 - **Panel interno** (`/panel/*`): solo admin, bodeguero y residente (`staffGuard`).
 - **Acceso**: `/acceso` (login y registro, con `?modo=registro&volver=/carrito`).
+
+## Imágenes de productos
+
+- Las imágenes son **ilustraciones propias** (`mobile/tool/ilustraciones/dibujar.py` → PNG), copiadas en `mobile/assets/materiales|banners` y `frontend/src/assets/materiales/productos|banners`.
+- `imagen_url` del seed es relativa (`/materiales/<sku-en-minúsculas>.png`); cada app la resuelve con su copia local. NO volver a usar servicios de fotos aleatorias (LoremFlickr, Picsum): muestran fotos que no corresponden al material.
+- Para un producto nuevo: agrega su dibujo en `dibujar.py`, regenera los PNG y cópialos a las dos apps (la prueba del backend verifica que existan).

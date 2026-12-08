@@ -100,7 +100,12 @@ describe('Catálogo visual', () => {
     assert.ok(r.body.materiales.length >= 13);
     for (const m of r.body.materiales) {
       assert.ok(m.precio_unitario > 0, `${m.nombre} sin precio`);
-      assert.match(m.imagen_url, /^https:\/\//);
+      assert.match(m.imagen_url, /^\/materiales\/[a-z0-9-]+\.png$/);
+      // la ilustración existe en las dos apps (Flutter y Angular)
+      const archivo = m.imagen_url.slice('/materiales/'.length);
+      for (const dir of ['../../mobile/assets/materiales', '../../frontend/src/assets/materiales/productos']) {
+        assert.ok(fs.existsSync(path.join(__dirname, dir, archivo)), `${m.nombre}: falta ${dir}/${archivo}`);
+      }
       assert.equal(typeof m.stock_disponible, 'number');
     }
     assert.ok(r.body.categorias.includes('Cementantes'));

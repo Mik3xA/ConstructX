@@ -55,11 +55,15 @@ void mostrarAviso(String titulo, {String? detalle, TipoAviso tipo = TipoAviso.in
 
 String mensajeDeError(Object e) => e is ApiException ? e.mensaje : 'Ocurrió un error inesperado.';
 
-/// Foto con cadena de respaldo: URL principal → foto real aleatoria (Picsum) → ilustración.
+/// Imagen con cadena de respaldo: imagen del producto (ilustración local o URL que puso el
+/// administrador) → ilustración del SKU → ilustración de la categoría → ícono.
 class FotoRed extends StatefulWidget {
-  const FotoRed({super.key, required this.url, required this.semilla, this.icono = Icons.inventory_2_outlined, this.fit = BoxFit.cover, this.banner = false});
+  const FotoRed({super.key, required this.url, required this.semilla, this.categoria, this.icono = Icons.inventory_2_outlined, this.fit = BoxFit.cover, this.banner = false});
   final String? url;
+
+  /// SKU (o nombre) del producto: sirve para buscar su ilustración local.
   final String semilla;
+  final String? categoria;
   final IconData icono;
   final BoxFit fit;
 
@@ -87,8 +91,20 @@ class _FotoRedState extends State<FotoRed> {
   }
 
   void _preparar() {
-    _fuentes = [if (widget.url != null && widget.url!.isNotEmpty) widget.url!, Fotos.picsum(widget.semilla)];
+    final principal = Fotos.resolver(widget.url);
+    final categoria = widget.categoria == null ? null : Fotos.deCategoria[widget.categoria];
+    _fuentes = <String>{
+      ?principal,
+      if (!widget.banner) Fotos.deSku(widget.semilla),
+      ?categoria,
+    }.toList();
     _i = 0;
+  }
+
+  void _siguiente() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _i++);
+    });
   }
 
   @override
@@ -108,25 +124,25 @@ class _FotoRedState extends State<FotoRed> {
       }
       return ColoredBox(color: fondo, child: Center(child: Icon(widget.icono, size: 48, color: Paleta.grisCalido)));
     }
+    final fuente = _fuentes[_i];
+    Widget error(BuildContext c, Object e, StackTrace? s) {
+      _siguiente();
+      return const SizedBox.expand();
+    }
+
     return ColoredBox(
       color: fondo,
-      child: Image.network(
-        _fuentes[_i],
-        key: ValueKey(_fuentes[_i]),
-        fit: widget.fit,
-        width: double.infinity,
-        height: double.infinity,
-        // Ajuste cálido para que fotos de distintas fuentes combinen con la paleta
-        color: const Color(0x14B7801F),
-        colorBlendMode: BlendMode.multiply,
-        loadingBuilder: (c, child, p) => p == null ? child : const SizedBox.expand(),
-        errorBuilder: (c, e, s) {
-          WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (mounted) setState(() => _i++);
-          });
-          return const SizedBox.expand();
-        },
-      ),
+      child: fuente.startsWith('asset:')
+          ? Image.asset(fuente.substring(6), key: ValueKey(fuente), fit: widget.fit, width: double.infinity, height: double.infinity, errorBuilder: error)
+          : Image.network(
+              fuente,
+              key: ValueKey(fuente),
+              fit: widget.fit,
+              width: double.infinity,
+              height: double.infinity,
+              loadingBuilder: (c, child, p) => p == null ? child : const SizedBox.expand(),
+              errorBuilder: error,
+            ),
     );
   }
 }

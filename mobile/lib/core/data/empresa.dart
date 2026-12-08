@@ -15,27 +15,43 @@ class Empresa {
   static const categorias = ['Cementantes', 'Acero', 'Mampostería', 'Agregados', 'Madera y cimbra'];
 }
 
-/// Fotografías reales (Flickr por palabra clave, fijas con `lock`) con respaldo a Picsum.
+/// Ilustraciones propias que viajan dentro de la app (ver tool/ilustraciones/dibujar.py).
+///
+/// Una fuente que empieza con `asset:` se carga de los assets; cualquier otra es una URL.
 class Fotos {
-  static String flickr(String palabras, int lock, {int w = 1200, int h = 800}) =>
-      'https://loremflickr.com/$w/$h/$palabras?lock=$lock';
-  static String picsum(String semilla, {int w = 800, int h = 600}) =>
-      'https://picsum.photos/seed/constructx-${Uri.encodeComponent(semilla)}/$w/$h';
+  static const _a = 'asset:assets';
 
-  static final hero = [
-    flickr('dump,truck,construction', 201, w: 1600, h: 900),
-    flickr('cement,bags', 202, w: 1600, h: 900),
-    flickr('rebar,construction,site', 203, w: 1600, h: 900),
-  ];
-  static final categoria = {
-    'Cementantes': flickr('cement,bags,warehouse', 221, w: 900, h: 1100),
-    'Acero': flickr('rebar,steel,bars', 222, w: 900, h: 1100),
-    'Mampostería': flickr('bricks,wall,construction', 223, w: 900, h: 1100),
-    'Agregados': flickr('gravel,sand,pile', 224, w: 900, h: 1100),
-    'Madera y cimbra': flickr('lumber,wood,planks', 225, w: 900, h: 1100),
+  /// Nombre de archivo de un SKU: `VAR-3/8` → `var-3-8` (igual que backend/src/config/fotos.js).
+  static String archivo(String sku) => sku.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-');
+
+  /// Ilustración del material por su SKU.
+  static String deSku(String sku) => '$_a/materiales/${archivo(sku)}.png';
+
+  /// El servidor guarda `/materiales/<archivo>.png`: se resuelve con la copia local.
+  static String? resolver(String? url) {
+    if (url == null || url.trim().isEmpty) return null;
+    if (url.startsWith('/materiales/')) return '$_a$url';
+    return url;
+  }
+
+  static const hero = ['$_a/banners/hero-1.png', '$_a/banners/hero-2.png', '$_a/banners/hero-3.png'];
+  static const categoria = {
+    'Cementantes': '$_a/banners/cat-cementantes.png',
+    'Acero': '$_a/banners/cat-acero.png',
+    'Mampostería': '$_a/banners/cat-mamposteria.png',
+    'Agregados': '$_a/banners/cat-agregados.png',
+    'Madera y cimbra': '$_a/banners/cat-madera.png',
   };
-  static final supervisor = flickr('construction,worker,helmet', 207);
-  static final camion = flickr('construction,truck', 205);
+
+  /// Producto representativo de cada categoría (para productos nuevos sin imagen).
+  static const deCategoria = {
+    'Cementantes': '$_a/materiales/cem-50kg.png',
+    'Acero': '$_a/materiales/var-3-8.png',
+    'Mampostería': '$_a/materiales/blk-15.png',
+    'Agregados': '$_a/materiales/gra-m3.png',
+    'Madera y cimbra': '$_a/materiales/pol-4x4.png',
+  };
+  static const camion = '$_a/banners/nosotros.png';
 }
 
 class Pregunta {

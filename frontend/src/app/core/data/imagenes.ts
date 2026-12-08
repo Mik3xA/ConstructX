@@ -1,37 +1,44 @@
 /**
- * Fotografías reales para banners y categorías.
- *
- * Fuente principal: LoremFlickr (fotos reales de Flickr por palabra clave; `lock` fija la foto).
- * Si una foto no carga, los componentes `cx-foto` y `cx-material-img` prueban Picsum
- * (fotos reales aleatorias) y solo al final muestran un respaldo visual.
+ * Imágenes de banners y categorías: ilustraciones propias incluidas en la app
+ * (src/assets/banners y src/assets/materiales/productos; se generan con
+ * mobile/tool/ilustraciones/dibujar.py). No dependen de servicios de fotos externos.
  */
-export const flickr = (palabras: string, lock: number, w = 1600, h = 900) =>
-  `https://loremflickr.com/${w}/${h}/${palabras}?lock=${lock}`;
+const banner = (n: string) => `assets/banners/${n}.png`;
+const producto = (n: string) => `assets/materiales/productos/${n}.png`;
 
-/** Foto real aleatoria pero estable para una semilla (respaldo universal). */
-export const picsum = (semilla: string, w = 1200, h = 800) =>
-  `https://picsum.photos/seed/constructx-${encodeURIComponent(semilla)}/${w}/${h}`;
+/** El servidor guarda `/materiales/<archivo>.png`: se resuelve con la copia local. */
+export const resolverImagen = (url: string | null | undefined): string =>
+  !url ? '' : url.startsWith('/materiales/') ? `assets/materiales/productos/${url.slice('/materiales/'.length)}` : url;
 
 export const IMAGENES = {
-  heroFletes: flickr('dump,truck,construction', 201),
-  heroCemento: flickr('cement,bags', 202),
-  heroAcero: flickr('rebar,construction,site', 203),
-  camionesArena: flickr('trucks,sand,quarry', 204),
-  camionTierra: flickr('construction,truck', 205, 1200, 800),
-  revolvedora: flickr('concrete,mixer,truck', 206, 1200, 800),
-  supervisor: flickr('construction,worker,helmet', 207, 1200, 800),
-  block: flickr('concrete,blocks', 208, 1200, 800),
-  ladrillo: flickr('bricks,pallet', 209, 1200, 800),
-  madera: flickr('lumber,yard', 210, 1200, 800),
-  grava: flickr('gravel,pile', 211, 1200, 800),
-  arenaObra: flickr('sand,construction', 212, 1200, 800),
+  heroFletes: banner('hero-1'),
+  heroCemento: banner('hero-2'),
+  heroAcero: banner('hero-3'),
+  camionesArena: banner('nosotros'),
+  camionTierra: banner('nosotros'),
+  revolvedora: banner('hero-1'),
+  supervisor: banner('hero-3'),
+  block: producto('blk-15'),
+  ladrillo: producto('lad-rojo'),
+  madera: producto('pol-4x4'),
+  grava: producto('gra-m3'),
+  arenaObra: producto('are-m3'),
 };
 
-/** Foto representativa por categoría del catálogo. */
+/** Imagen representativa por categoría del catálogo. */
 export const IMAGEN_CATEGORIA: Record<string, string> = {
-  Cementantes: flickr('cement,bags,warehouse', 221, 900, 1100),
-  Acero: flickr('rebar,steel,bars', 222, 900, 1100),
-  'Mampostería': flickr('bricks,wall,construction', 223, 900, 1100),
-  Agregados: flickr('gravel,sand,pile', 224, 900, 1100),
-  'Madera y cimbra': flickr('lumber,wood,planks', 225, 900, 1100),
+  Cementantes: banner('cat-cementantes'),
+  Acero: banner('cat-acero'),
+  'Mampostería': banner('cat-mamposteria'),
+  Agregados: banner('cat-agregados'),
+  'Madera y cimbra': banner('cat-madera'),
+};
+
+/** Producto representativo de cada categoría (productos nuevos sin imagen). */
+export const PRODUCTO_CATEGORIA: Record<string, string> = {
+  Cementantes: producto('cem-50kg'),
+  Acero: producto('var-3-8'),
+  'Mampostería': producto('blk-15'),
+  Agregados: producto('gra-m3'),
+  'Madera y cimbra': producto('pol-4x4'),
 };
