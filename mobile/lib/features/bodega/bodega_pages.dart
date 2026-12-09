@@ -209,11 +209,13 @@ class _FletesPageState extends State<FletesPage> {
   Widget _fila(BuildContext context, Pedido p) {
     final siguiente = siguienteEstado(p.estado);
     final nuevo = _nuevos.contains(p.uuid);
+    // Resaltado barato (solo el borde): sin sombras animadas, que se traban en teléfonos.
     return AnimatedContainer(
-      duration: const Duration(milliseconds: 600),
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOut,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(18),
-        boxShadow: nuevo ? [BoxShadow(color: context.cs.primary.withValues(alpha: 0.35), blurRadius: 14)] : null,
+        border: Border.all(color: nuevo ? context.cs.primary : Colors.transparent, width: 2),
       ),
       child: Tarjeta(
         key: ValueKey('flete-${p.folio}'),

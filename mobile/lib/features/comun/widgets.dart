@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/scheduler.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/api/api_exception.dart';
@@ -13,9 +14,20 @@ final GlobalKey<ScaffoldMessengerState> mensajeroGlobal = GlobalKey<ScaffoldMess
 
 enum TipoAviso { exito, info, alerta, pedido }
 
-void mostrarAviso(String titulo, {String? detalle, TipoAviso tipo = TipoAviso.info, SnackBarAction? accion, Duration duracion = const Duration(seconds: 5)}) {
+/// Momento (reloj de cuadros) en que se mostró el aviso actual.
+Duration? _avisoDesde;
+Duration get _ahoraCuadro => SchedulerBinding.instance.currentSystemFrameTimeStamp;
+
+/// Animación corta de entrada/salida de los avisos.
+const animacionAviso = AnimationStyle(duration: Duration(milliseconds: 180), reverseDuration: Duration(milliseconds: 120));
+
+/// Muestra un aviso abajo. Nunca hace fila: el nuevo reemplaza al anterior al instante,
+/// así varios avisos seguidos no tardan ni se ven "saltar".
+void mostrarAviso(String titulo, {String? detalle, TipoAviso tipo = TipoAviso.info, SnackBarAction? accion, Duration? duracion}) {
   final m = mensajeroGlobal.currentState;
   if (m == null) return;
+  m.removeCurrentSnackBar();
+  _avisoDesde = _ahoraCuadro;
   final color = switch (tipo) {
     TipoAviso.exito => Paleta.olivo,
     TipoAviso.alerta => Paleta.peligro,
@@ -28,9 +40,11 @@ void mostrarAviso(String titulo, {String? detalle, TipoAviso tipo = TipoAviso.in
     TipoAviso.pedido => Icons.local_shipping_outlined,
     TipoAviso.info => Icons.info_outline,
   };
-  m.showSnackBar(SnackBar(
+  m.showSnackBar(snackBarAnimationStyle: animacionAviso, SnackBar(
     backgroundColor: Paleta.carbonMarca,
-    duration: duracion,
+    behavior: SnackBarBehavior.floating,
+    dismissDirection: DismissDirection.horizontal,
+    duration: duracion ?? (tipo == TipoAviso.alerta || accion != null ? const Duration(seconds: 4) : const Duration(milliseconds: 2800)),
     action: accion,
     // En Material 3 un aviso con botón se queda fijo por defecto; aquí siempre se oculta solo
     persist: false,
@@ -51,6 +65,15 @@ void mostrarAviso(String titulo, {String? detalle, TipoAviso tipo = TipoAviso.in
       ),
     ]),
   ));
+}
+
+/// Al cambiar de pantalla se quita el aviso que ya se leyó (casi 1 s en pantalla),
+/// para que no se quede "flotando" ni se vuelva a animar en la vista nueva.
+void limpiarAvisoAlNavegar() {
+  final desde = _avisoDesde;
+  if (desde == null || _ahoraCuadro - desde < const Duration(milliseconds: 900)) return;
+  _avisoDesde = null;
+  mensajeroGlobal.currentState?.removeCurrentSnackBar();
 }
 
 String mensajeDeError(Object e) => e is ApiException ? e.mensaje : 'Ocurrió un error inesperado.';
