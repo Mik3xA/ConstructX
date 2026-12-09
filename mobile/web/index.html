@@ -48,7 +48,23 @@
     window.addEventListener('flutter-first-frame', function () {
       var c = document.getElementById('cargando');
       if (c) { c.style.opacity = '0'; setTimeout(function () { c.remove(); }, 300); }
+      guardarParaSinInternet();
     });
+
+    // Guarda la app en el teléfono para poder abrirla sin internet (ver sw.js).
+    // window.cxSinInternet = true cuando ya quedó guardada (lo usan las pruebas).
+    function guardarParaSinInternet() {
+      if (!('serviceWorker' in navigator) || !window.isSecureContext) return;
+      navigator.serviceWorker.register('sw.js').then(function () { return navigator.serviceWorker.ready; }).then(function (reg) {
+        setTimeout(function () {
+          var urls = performance.getEntriesByType('resource').map(function (r) { return r.name.split('#')[0]; })
+            .concat([location.href.split('#')[0]]);
+          var canal = new MessageChannel();
+          canal.port1.onmessage = function () { window.cxSinInternet = true; };
+          (reg.active || navigator.serviceWorker.controller).postMessage({ tipo: 'guardar', urls: urls }, [canal.port2]);
+        }, 1500);
+      }).catch(function () {});
+    }
   </script>
   <script>
     // Si el hosting agrega algo fijo en la parte de abajo (el sello "Powered by Netlify"),

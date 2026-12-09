@@ -37,14 +37,28 @@ class _CampoPageState extends State<CampoPage> {
   Fase? get _fase => _proyecto?.fases.where((f) => f.id == _faseId).firstOrNull;
   Tarea? get _tarea => _fase?.tareas.where((t) => t.id == _tareaId).firstOrNull;
 
+  late final SyncService _sync = context.read<SyncService>();
+  int _pendientesAntes = 0;
+
   @override
   void initState() {
     super.initState();
+    _pendientesAntes = _sync.pendientes;
+    _sync.addListener(_alCambiarCola);
     _cargar();
+  }
+
+  /// Cuando la cola sin conexión se vacía (volvió la señal), se recarga con los datos del servidor.
+  void _alCambiarCola() {
+    final n = _sync.pendientes;
+    if (_pendientesAntes > 0 && n == 0 && mounted && !_enviando) _cargar();
+    _pendientesAntes = n;
+    if (mounted) setState(() {});
   }
 
   @override
   void dispose() {
+    _sync.removeListener(_alCambiarCola);
     for (final c in _consumos.values) {
       c.dispose();
     }
@@ -52,7 +66,8 @@ class _CampoPageState extends State<CampoPage> {
   }
 
   Future<void> _cargar() async {
-    setState(() => _cargando = true);
+    // Si ya hay datos en pantalla, se recarga sin parpadeo (sin pantalla de carga).
+    if (_proyecto == null) setState(() => _cargando = true);
     try {
       final lista = await _api.proyectos();
       if (lista.isEmpty) throw ApiException(404, 'No tienes obras asignadas.');
@@ -160,10 +175,27 @@ class _CampoPageState extends State<CampoPage> {
     return Scaffold(
       appBar: AppBar(title: const Text('Reporte de campo'), actions: [IconButton(tooltip: 'Actualizar', onPressed: _cargar, icon: const Icon(Icons.refresh))]),
       body: ListView(padding: const EdgeInsets.all(16), children: [
-        if (_desdeCache)
+        if (_desdeCache || _sync.pendientes > 0)
           Padding(
             padding: const EdgeInsets.only(bottom: 10),
-            child: Pastilla('Sin señal: usando la última información guardada', color: context.cx.ambar, fondo: context.cx.ambarSuave),
+            child: Container(
+              key: const ValueKey('aviso-sin-senal'),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(color: context.cx.ambarSuave, borderRadius: BorderRadius.circular(12)),
+              child: Row(children: [
+                Icon(_desdeCache ? Icons.wifi_off : Icons.cloud_upload_outlined, color: context.cx.ambar, size: 20),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    [
+                      if (_desdeCache) 'Sin señal: puedes seguir trabajando con la última información guardada.',
+                      if (_sync.pendientes > 0) '${_sync.pendientes} registro(s) esperando señal; se envían solos.',
+                    ].join(' '),
+                    style: TextStyle(color: context.cx.ambar, fontWeight: FontWeight.w700, fontSize: 13),
+                  ),
+                ),
+              ]),
+            ),
           ),
         Text(p.nombre, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w800)),
         if (p.ubicacion != null) Text(p.ubicacion!, style: TextStyle(color: context.cx.textoSuave)),

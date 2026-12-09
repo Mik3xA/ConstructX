@@ -21,5 +21,8 @@ class Config {
   static String limpiar(String url) => url.trim().replaceFirst(RegExp(r'/+$'), '').replaceFirst(RegExp(r'/api$'), '');
 
   /// Cada cuánto se intenta enviar la cola offline.
-  static const Duration intervaloSync = Duration(seconds: 20);
+  static const Duration intervaloSync = Duration(seconds: 10);
+
+  /// Si guardar algo que puede esperar tarda más que esto, se guarda en la cola sin conexión.
+  static const Duration limiteEnvioEnCola = Duration(seconds: 12);
 }

@@ -9,6 +9,9 @@ class ServidorFalso {
   final peticiones = <http.Request>[];
   bool sinRed = false;
 
+  /// Simula Wi-Fi sin internet: la petición tarda esto antes de responder.
+  Duration? demora;
+
   /// Respuestas forzadas por "METODO /ruta" (sobrescriben las de abajo).
   final forzadas = <String, http.Response Function(http.Request)>{};
 
@@ -37,6 +40,7 @@ class ServidorFalso {
 
   late final MockClient cliente = MockClient((req) async {
     peticiones.add(req);
+    if (demora != null) await Future<void>.delayed(demora!);
     if (sinRed) throw http.ClientException('Sin red');
     final clave = '${req.method} ${req.url.path.replaceFirst('/api', '')}';
     final f = forzadas[clave];

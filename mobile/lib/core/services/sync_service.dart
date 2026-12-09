@@ -88,8 +88,12 @@ class SyncService extends ChangeNotifier {
     String descripcion = '',
   }) async {
     try {
-      await enLinea();
+      await enLinea().timeout(Config.limiteEnvioEnCola);
       return ResultadoEnvio.enviado;
+    } on TimeoutException {
+      // Wi-Fi sin internet o servidor dormido: se guarda; al reenviar, el uuid evita duplicados.
+      encolar(tipo, datos, descripcion: descripcion);
+      return ResultadoEnvio.enCola;
     } on ApiException catch (e) {
       if (!e.sinConexion) rethrow; // error de negocio: se muestra al usuario
       encolar(tipo, datos, descripcion: descripcion);
@@ -141,6 +145,14 @@ class SyncService extends ChangeNotifier {
       _sincronizando = false;
       notifyListeners();
     }
+  }
+
+  /// Descarta todo lo pendiente (p. ej. después de restablecer los datos de demostración).
+  void vaciar() {
+    _cola = [];
+    errores.clear();
+    ultimaSync = null;
+    _guardar();
   }
 
   void _leer() {

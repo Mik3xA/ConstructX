@@ -54,7 +54,7 @@ const foto = (p, n) => p.screenshot({ path: `${SHOTS}/${n}.png` });
 
 (async () => {
   const b = await chromium.launch();
-  const email = `obra.${Date.now()}@ejemplo.mx`;
+  const email = `sofia.${Date.now()}@ejemplo.mx`;
   let folio;
   const stockInicial = (await api('/inventario', { token: await tokenDe('bodega@constructx.mx') })).find((i) => i.codigo_sku === 'CEM-50KG').stock_actual;
   try {
@@ -94,14 +94,14 @@ const foto = (p, n) => p.screenshot({ path: `${SHOTS}/${n}.png` });
     });
     await check('Se registra desde el carrito y regresa al carrito con sus 3 bultos', async () => {
       await cli.getByRole('button', { name: /Crear (mi )?cuenta/ }).first().click();
-      await escribir(cli, cli.getByRole('textbox', { name: 'Nombre' }), 'Laura Obra Prueba');
+      await escribir(cli, cli.getByRole('textbox', { name: 'Nombre' }), 'Sofía Martínez');
       await escribir(cli, cli.getByRole('textbox', { name: 'Correo' }), email);
-      await escribir(cli, cli.getByRole('textbox', { name: 'Teléfono' }), '81 5555 0101');
-      await escribir(cli, cli.getByRole('textbox', { name: 'Dirección de entrega' }), 'Calle Roble 123, Col. Centro, Monterrey');
-      await escribir(cli, cli.getByRole('textbox', { name: /Contraseña/ }), 'ObraSegura2026');
+      await escribir(cli, cli.getByRole('textbox', { name: 'Teléfono' }), '81 4444 2020');
+      await escribir(cli, cli.getByRole('textbox', { name: 'Dirección de entrega' }), 'Av. Las Torres 450, Col. Contry, Monterrey');
+      await escribir(cli, cli.getByRole('textbox', { name: /Contraseña/ }), 'Remodela2026');
       await cli.getByRole('button', { name: 'Crear cuenta' }).last().click();
       await ver(cli, cli.getByRole('button', { name: /Confirmar pedido/ }), 15000);
-      await ver(cli, txt(cli, '$245.00 / bulto'));
+      await ver(cli, cli.getByRole('img', { name: /\$245\.00 \/ bulto/ }).or(txt(cli, '$245.00 / bulto')).first());
     });
     await check('Cotización oficial del servidor: subtotal $735 + flete $472.05 = $1,207.05', async () => {
       await ver(cli, txt(cli, '$1,207.05'));
@@ -113,7 +113,7 @@ const foto = (p, n) => p.screenshot({ path: `${SHOTS}/${n}.png` });
       await foto(cli, '02-pedido-confirmado');
     });
     await check('Servidor: el pedido existe, inventario descontado y recibo generado', async () => {
-      const t = await api('/auth/login', { method: 'POST', body: { email, password: 'ObraSegura2026' } });
+      const t = await api('/auth/login', { method: 'POST', body: { email, password: 'Remodela2026' } });
       const peds = await api('/pedidos', { token: t.token });
       if (peds.length !== 1 || peds[0].estado !== 'PENDIENTE') throw new Error(JSON.stringify(peds));
       const inv = await api('/inventario', { token: await tokenDe('bodega@constructx.mx') });
@@ -166,6 +166,8 @@ const foto = (p, n) => p.screenshot({ path: `${SHOTS}/${n}.png` });
     await check('Residente inicia sesión: Reporte de campo', async () => {
       await entrar(res, 'residente@constructx.mx');
       await ver(res, res.getByRole('heading', { name: 'Reporte de campo' }), 15000);
+      // La app ya quedó guardada en el teléfono (service worker) para abrir sin internet
+      await res.waitForFunction(() => window.cxSinInternet === true, null, { timeout: 30000 });
       await foto(res, '06-residente-campo');
     });
     await check('Residente sin señal: registra 40 varillas (aviso previo de merma); queda en cola', async () => {
@@ -176,6 +178,15 @@ const foto = (p, n) => p.screenshot({ path: `${SHOTS}/${n}.png` });
       await tocar(res, res.getByRole('button', { name: /Enviar reporte|Guardar/ }));
       await ver(res, txt(res, /sin señal|sin conexión|pendiente/i), 10000);
       await foto(res, '07-residente-sin-senal');
+    });
+    await check('Sin señal, la app se cierra y se vuelve a abrir: abre igual, con su obra y el pendiente', async () => {
+      await res.reload(); // sigue en modo avión
+      await res.waitForSelector('flt-semantics-placeholder', { state: 'attached', timeout: 20000 });
+      await res.evaluate(() => document.querySelector('flt-semantics-placeholder').click());
+      await ver(res, res.getByRole('heading', { name: 'Reporte de campo' }), 15000);
+      await ver(res, txt(res, /Sin señal: puedes seguir trabajando/), 10000);
+      await ver(res, txt(res, /1 registro\(s\) esperando señal/));
+      await foto(res, '07b-residente-abre-sin-internet');
     });
     await check('Recupera señal → Sincronizar → cola vacía', async () => {
       await res.context().setOffline(false);
