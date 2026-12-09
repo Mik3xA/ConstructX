@@ -22,5 +22,8 @@ services:
       # Quién puede usar la API. "https://*.netlify.app" acepta tu app en Netlify; para cerrarlo pon tu dirección exacta.
       - key: CORS_ORIGIN
         value: https://*.netlify.app
+      # Demo: permite al admin "Restablecer datos de demostración" (Gestión). Pon "0" en un uso real.
+      - key: DEMO_RESET
+        value: "1"
       - key: ALERTA_INTERVALO_MIN
         value: "15"

@@ -147,4 +147,7 @@ class ConstructxApi {
   Future<List<Mensaje>> mensajes() async => _lista(await http.get('/mensajes'), Mensaje.fromJson);
 
   Future<void> marcarMensaje(String id, bool leido) => http.patch('/mensajes/$id', {'leido': leido});
+
+  /// Solo admin: deja la base de datos como recién instalada (datos de demostración).
+  Future<void> restablecerDemo() => http.post('/admin/demo/restablecer', {'confirmar': 'RESTABLECER'});
 }

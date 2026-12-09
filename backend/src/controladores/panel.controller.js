@@ -7,8 +7,22 @@ const MaterialModel = require('../modelos/material.model');
 const UserModel = require('../modelos/user.model');
 const { ROLES } = require('../middlewares/auth.middleware');
 const { HttpError } = require('../middlewares/error.middleware');
+const env = require('../config/env');
+const demoService = require('../servicios/demo.service');
+const socketService = require('../servicios/socket.service');
+
+/** Admin: vuelve a los datos iniciales de demostración (solo si DEMO_RESET está activo). */
+function restablecerDemo(req, res) {
+  if (!env.DEMO_RESET) throw new HttpError(403, 'Restablecer los datos está desactivado en este servidor (DEMO_RESET).');
+  if (req.body?.confirmar !== 'RESTABLECER') throw new HttpError(400, 'Falta confirmar: envía { "confirmar": "RESTABLECER" }');
+  const { usuarios } = demoService.restablecer();
+  // Avisa a todas las apps abiertas: sus sesiones ya no existen
+  socketService.emitir([...socketService.SALAS.STAFF, 'rol:residente', 'rol:cliente'], 'datos_restablecidos', { en: new Date().toISOString() });
+  res.json({ ok: true, mensaje: 'Datos de demostración restablecidos.', usuarios: Object.values(usuarios).map((u) => u.email) });
+}
 
 module.exports = {
+  restablecerDemo,
   // ---------- Solicitudes de material ----------
   crearSolicitud: (req, res) => res.status(201).json(solicitudesService.crear(req.user, req.body || {})),
   listarSolicitudes: (req, res) => res.json(solicitudesService.listar(req.user, req.query)),

@@ -59,8 +59,10 @@ class _ConstructxAppState extends State<ConstructxApp> {
   void initState() {
     super.initState();
     d.auth.addListener(_alCambiarSesion);
+    _router.routerDelegate.addListener(limpiarAvisoAlNavegar);
     if (widget.tiempoReal) {
       d.sync.iniciarAutomatico();
+      d.socket.addListener(_alCambiarConexion);
       _subs.add(d.socket.stream.listen(_notificar));
     }
     _alCambiarSesion();
@@ -85,6 +87,14 @@ class _ConstructxAppState extends State<ConstructxApp> {
       d.socket.conectar(token);
       d.sync.sincronizar();
     }
+  }
+
+  /// Al volver la señal (se reconecta el tiempo real) se envía la cola de inmediato.
+  bool _enLinea = false;
+  void _alCambiarConexion() {
+    final ahora = d.socket.conectado;
+    if (ahora && !_enLinea) d.sync.sincronizar();
+    _enLinea = ahora;
   }
 
   /// Notificaciones en vivo según el rol (las mismas de la web).
@@ -119,6 +129,8 @@ class _ConstructxAppState extends State<ConstructxApp> {
       case 'mensaje_contacto' when rol == Rol.admin:
         final m = (datos as Map).cast<String, dynamic>();
         mostrarAviso('Nuevo mensaje de contacto', detalle: '${m['nombre']}: ${m['asunto']}');
+      case 'datos_restablecidos' when d.auth.autenticado:
+        cerrarPorRestablecer(auth: d.auth, sync: d.sync, almacen: d.almacen);
       default:
         break;
     }
@@ -127,6 +139,8 @@ class _ConstructxAppState extends State<ConstructxApp> {
   @override
   void dispose() {
     d.auth.removeListener(_alCambiarSesion);
+    _router.routerDelegate.removeListener(limpiarAvisoAlNavegar);
+    d.socket.removeListener(_alCambiarConexion);
     for (final s in _subs) {
       s.cancel();
     }

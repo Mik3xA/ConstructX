@@ -291,6 +291,28 @@ void main() {
       await tester.pumpAndSettle();
       expect(cuerpoDe(peticiones('PATCH', '/mensajes/msg1').single), {'leido': true});
     });
+
+    testWidgets('restablecer datos de demostración: pide confirmar, llama al servidor y cierra la sesión', (tester) async {
+      await montar(tester);
+      srv.forzadas['POST /admin/demo/restablecer'] = (r) => json({'ok': true, 'mensaje': 'Datos restablecidos'});
+      await entrar(tester, 'admin@constructx.mx');
+      await ir(tester, '/panel/gestion');
+      await tester.drag(find.text('Usuarios'), const Offset(0, -400));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('restablecer-demo')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Cancelar'));
+      await tester.pumpAndSettle();
+      expect(peticiones('POST', '/admin/demo/restablecer'), isEmpty);
+
+      await tester.tap(find.byKey(const ValueKey('restablecer-demo')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('confirmar-restablecer')));
+      await tester.pumpAndSettle();
+      expect(cuerpoDe(peticiones('POST', '/admin/demo/restablecer').single), {'confirmar': 'RESTABLECER'});
+      expect(find.textContaining('Se restablecieron los datos'), findsOneWidget);
+      expect(find.text('Cuenta'), findsOneWidget); // de vuelta en la tienda, sin sesión
+    });
   });
 
   group('Cliente', () {

@@ -21,5 +21,6 @@ router.patch('/mensajes/:id', verifyToken, verifyRole(ADMIN), h(ctrl.marcarMensa
 router.get('/reportes/ventas', verifyToken, verifyRole(ADMIN), h(ctrl.reporteVentas));
 router.get('/usuarios', verifyToken, verifyRole(ADMIN), h(ctrl.listarUsuarios));
 router.patch('/usuarios/:id', verifyToken, verifyRole(ADMIN), h(ctrl.actualizarUsuario));
+router.post('/admin/demo/restablecer', verifyToken, verifyRole(ADMIN), h(ctrl.restablecerDemo));
 
 module.exports = router;

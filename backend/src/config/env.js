@@ -11,6 +11,10 @@ const env = {
   DB_PATH: path.resolve(__dirname, '../../', process.env.DB_PATH || 'dev.db'),
   CORS_ORIGIN: process.env.CORS_ORIGIN || 'http://localhost:4200',
 
+  // Botón "Restablecer datos de demostración" (admin). Por omisión solo fuera de producción;
+  // en el servidor de pruebas de Render se activa con DEMO_RESET=1 (ver render.yaml).
+  DEMO_RESET: process.env.DEMO_RESET ? ['1', 'true', 'si'].includes(process.env.DEMO_RESET) : process.env.NODE_ENV !== 'production',
+
   // Algoritmo auditor (regla de negocio: 5 puntos porcentuales)
   ALERTA_TOLERANCIA: num(process.env.ALERTA_TOLERANCIA, 5),
   ALERTA_INTERVALO_MIN: num(process.env.ALERTA_INTERVALO_MIN, 15),

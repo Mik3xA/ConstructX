@@ -5,6 +5,7 @@ import '../api/constructx_api.dart';
 import '../models/modelos.dart';
 import 'almacen.dart';
 import 'carrito_service.dart';
+import 'sync_service.dart';
 
 /// Sesión del usuario. Guarda token y usuario en el teléfono.
 class AuthService extends ChangeNotifier {
@@ -97,4 +98,12 @@ class AuthService extends ChangeNotifier {
         Rol.residente => '/panel/campo',
         _ => '/',
       };
+}
+
+/// Después de restablecer los datos de demostración las cuentas cambian: se cierra la sesión
+/// y se descarta lo que estaba guardado en el teléfono (cola sin señal y obra en caché).
+Future<void> cerrarPorRestablecer({required AuthService auth, required SyncService sync, required Almacen almacen}) async {
+  sync.vaciar();
+  await almacen.borrar('cx_cache_obra');
+  await auth.logout(motivo: 'Se restablecieron los datos de demostración. Vuelve a entrar con una cuenta de prueba.');
 }

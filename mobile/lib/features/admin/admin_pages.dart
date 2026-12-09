@@ -6,8 +6,10 @@ import '../../core/api/constructx_api.dart';
 import '../../core/data/empresa.dart';
 import '../../core/logic/reglas.dart';
 import '../../core/models/modelos.dart';
+import '../../core/services/almacen.dart';
 import '../../core/services/auth_service.dart';
 import '../../core/services/socket_service.dart';
+import '../../core/services/sync_service.dart';
 import '../comun/widgets.dart';
 import '../../core/theme/paleta.dart';
 
@@ -295,8 +297,46 @@ class GestionPage extends StatelessWidget {
               margin: const EdgeInsets.all(6),
               child: ListTile(leading: Icon(i, color: context.cs.primary), title: Text(t, style: const TextStyle(fontWeight: FontWeight.w700)), subtitle: Text(d), trailing: const Icon(Icons.chevron_right), onTap: () => context.go(r)),
             ),
+          const SizedBox(height: 12),
+          Card(
+            margin: const EdgeInsets.all(6),
+            child: ListTile(
+              key: const ValueKey('restablecer-demo'),
+              leading: Icon(Icons.restart_alt, color: context.cs.error),
+              title: const Text('Restablecer datos de demostración', style: TextStyle(fontWeight: FontWeight.w700)),
+              subtitle: const Text('Regresa precios, stock, pedidos y cuentas a como venían al instalar'),
+              onTap: () => _restablecer(context),
+            ),
+          ),
         ]),
       );
+
+  Future<void> _restablecer(BuildContext context) async {
+    final auth = context.read<AuthService>();
+    final sync = context.read<SyncService>();
+    final almacen = context.read<Almacen>();
+    final api = context.read<ConstructxApi>();
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        icon: const Icon(Icons.restart_alt),
+        title: const Text('¿Empezar de cero?'),
+        content: const Text('Se borran los pedidos, clientes nuevos y cambios de precios o stock. '
+            'Todo vuelve a los datos de demostración y todas las cuentas tendrán que volver a entrar.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancelar')),
+          FilledButton(key: const ValueKey('confirmar-restablecer'), onPressed: () => Navigator.pop(c, true), child: const Text('Sí, restablecer')),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    try {
+      await api.restablecerDemo();
+      await cerrarPorRestablecer(auth: auth, sync: sync, almacen: almacen);
+    } catch (e) {
+      mostrarAviso('No se pudo restablecer', detalle: mensajeDeError(e), tipo: TipoAviso.alerta);
+    }
+  }
 }
 
 // =====================================================================

@@ -25,6 +25,7 @@ class SocketService extends ChangeNotifier {
     'solicitud_actualizada',
     'stock_bajo',
     'mensaje_contacto',
+    'datos_restablecidos',
   ];
 
   final String _servidor;
