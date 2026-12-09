@@ -124,6 +124,7 @@ Conexión: `io('http://localhost:3000', { auth: { token: '<JWT>' } })`. Sin toke
 | `solicitud_material` | `rol:admin`, `rol:bodeguero` | Solicitud | Un residente pide material |
 | `solicitud_actualizada` | staff + `user:<residente>` | Solicitud | Se aprueba o rechaza |
 | `mensaje_contacto` | `rol:admin` | Mensaje | Llega un mensaje del formulario de contacto |
+| `datos_restablecidos` | todos los roles | `{ en }` | El admin restableció los datos de demostración: las apps cierran sesión y limpian su cola offline |
 
 ## Alertas y Dashboard (admin)
 
@@ -133,6 +134,7 @@ Conexión: `io('http://localhost:3000', { auth: { token: '<JWT>' } })`. Sin toke
 | GET | `/alertas?estado=ACTIVA` | Alertas naranjas |
 | POST | `/alertas/auditar` | Corre el auditor (`{ proyecto_id?, tarea_id? }`) |
 | PATCH | `/alertas/:id/revisar` | Marca como `REVISADA` |
+| POST | `/admin/demo/restablecer` | Solo admin y solo si `DEMO_RESET` está activo (por defecto fuera de producción; `DEMO_RESET=1` en Render). Cuerpo `{ "confirmar": "RESTABLECER" }`. Borra todo y vuelve a sembrar los datos de demostración; los tokens anteriores dejan de servir (401). Emite `datos_restablecidos`. |
 
 ## Sync Offline-First
 

@@ -114,18 +114,18 @@ En la pantalla de acceso hay botones **Cliente / Admin / Bodega / Residente** qu
 | A5 | Toca **Todo**, escribe `cemento gris` en el buscador y presiona **Enter** | "1 producto(s) para «cemento gris»" |
 | A6 | Toca **Agregar** 3 veces | Aviso "Agregado al carrito" y un **1** en la pestaña Carrito (cuenta productos distintos) |
 | A7 | Pestaña **Carrito** | 3 bultos · Subtotal **$735.00** · Flete estimado **$472.05** · Total **$1,207.05** · Recuadro **"Crea tu cuenta para hacer tu pedido"**. No hay botón de confirmar todavía |
-| A8 | Cuenta → **Sobre nosotros**, **Preguntas frecuentes** y **Contacto** | Páginas informativas. En Contacto llena **Nombre** `Laura Prueba` · **Correo** `laura@ejemplo.mx` · **Asunto** *Cotización por volumen* · **Mensaje** `Necesito 2,000 blocks para el lunes` → **Enviar mensaje** → "¡Mensaje enviado!" (el admin lo verá en el paso E9) |
+| A8 | Cuenta → **Sobre nosotros**, **Preguntas frecuentes** y **Contacto** | Páginas informativas. En Contacto llena **Nombre** `Sofía Martínez` · **Correo** `sofia@ejemplo.mx` · **Asunto** *Cotización por volumen* · **Mensaje** `Necesito 2,000 blocks para el lunes` → **Enviar mensaje** → "¡Mensaje enviado!" (el admin lo verá en el paso E9) |
 
 ### Parte B · Cliente nuevo (registro desde el carrito)
 
 | # | Haz esto | Debes ver |
 |---|----------|-----------|
 | B1 | Carrito → **Crear cuenta y continuar** | Formulario "Crea tu cuenta de cliente" |
-| B2 | Captura: **Nombre** `Laura Obra Prueba` · **Empresa** `Construcciones LP` · **Correo** `laura@ejemplo.mx` · **Teléfono** `81 5555 0101` · **Dirección de entrega** `Calle Roble 123, Col. Centro, Monterrey` · **Contraseña** `ObraSegura2026` → **Crear cuenta** | Regresas **al carrito con tus 3 bultos**. Ahora aparece la cotización oficial del servidor (**$1,207.05**) y el botón **Confirmar pedido** |
-| B3 | Prueba el error: cierra sesión y entra con `laura@ejemplo.mx` y contraseña `incorrecta` | Mensaje rojo **"Credenciales inválidas"**. Vuelve a entrar con `ObraSegura2026` |
+| B2 | Captura: **Nombre** `Sofía Martínez` · **Empresa** `Remodelaciones SM` · **Correo** `sofia@ejemplo.mx` · **Teléfono** `81 4444 2020` · **Dirección de entrega** `Av. Las Torres 450, Col. Contry, Monterrey` · **Contraseña** `Remodela2026` → **Crear cuenta** | Regresas **al carrito con tus 3 bultos**. Ahora aparece la cotización oficial del servidor (**$1,207.05**) y el botón **Confirmar pedido** |
+| B3 | Prueba el error: cierra sesión y entra con `sofia@ejemplo.mx` y contraseña `incorrecta` | Mensaje rojo **"Credenciales inválidas"**. Vuelve a entrar con `Remodela2026` |
 | B4 | *(Antes de confirmar)* en la otra pantalla entra como **bodega@constructx.mx** y quédate en **Fletes** | Arriba dice **"En vivo"** (verde) |
 | B5 | En la app del cliente: **Confirmar pedido** | "¡Listo! Tu flete está en preparación" con **Folio** de 8 letras/números, total **$1,207.05** |
-| B6 | Mira la pantalla de la bodega **sin recargar** | Aviso **"Nuevo pedido de flete · Laura Obra Prueba · $1,207.05"** y la tarjeta con la etiqueta **Nuevo** |
+| B6 | Mira la pantalla de la bodega **sin recargar** | Aviso **"Nuevo pedido de flete · Sofía Martínez · $1,207.05"** y la tarjeta con la etiqueta **Nuevo** |
 | B7 | Revisa el recibo | Sin SMTP configurado se guarda en `backend/correos/recibo-<folio>.html`; ábrelo en el navegador |
 | B8 | Cliente: **Seguir mi pedido** | Línea de seguimiento: **Recibido** ● — En ruta — Entregado |
 
@@ -133,7 +133,7 @@ En la pantalla de acceso hay botones **Cliente / Admin / Bodega / Residente** qu
 
 | # | Haz esto | Debes ver |
 |---|----------|-----------|
-| C1 | Fletes → en el pedido de Laura toca **Despachar** | Diálogo con **Chofer** (`Jorge Ramírez`), **Unidad** (`Torton NL-4521`) y **Entrega estimada** (mañana). Cámbialos si quieres |
+| C1 | Fletes → en el pedido de Sofía toca **Despachar** | Diálogo con **Chofer** (`Jorge Ramírez`), **Unidad** (`Torton NL-4521`) y **Entrega estimada** (mañana). Cámbialos si quieres |
 | C2 | **Salida a ruta** | El pedido pasa a la pestaña **En ruta (1)** |
 | C3 | Mira la app del cliente **sin recargar** | Estado **En ruta** y tarjeta "Chofer: Jorge Ramírez · Torton NL-4521 · Entrega estimada …" |
 | C4 | Bodega: filtro **En ruta** → **Marcar entregado** | Pasa a **Entregados**. El cliente ve **Entregado** con fecha y hora |
@@ -170,7 +170,7 @@ En la pantalla de acceso hay botones **Cliente / Admin / Bodega / Residente** qu
 | E6 | **Nuevo producto**: SKU `CLA-4` · Nombre `Clavo para madera 4"` · Categoría `Madera y cimbra` · Unidad `kg` · Precio `38` → Crear | "Producto creado (stock 0)". La bodega le da entrada para venderlo |
 | E7 | **Gestión → Usuarios** → pestaña *Clientes* → **Desactivar** a María Garza | Queda en gris. Si intentas entrar como `maria@obrasgarza.mx` → **no puede entrar**. Vuelve a **Reactivar** |
 | E8 | **Usuarios → Empleado** (botón) → **Nombre** `Pedro Almacén` · **Correo** `pedro@constructx.mx` · **Rol** *Bodeguero* · **Contraseña inicial** `Bodega2026!` → **Crear cuenta** | Aparece en *Equipo interno*. Puede entrar y solo ve el panel de bodega |
-| E9 | **Gestión → Mensajes de contacto** | El mensaje de Laura del paso A8 → **Marcar como leído** |
+| E9 | **Gestión → Mensajes de contacto** | El mensaje de Sofía del paso A8 → **Marcar como leído** |
 | E10 | Intenta abrir una pantalla que no es tuya: entra como **bodega** y en el navegador escribe la dirección `#/panel/usuarios` | Te regresa a **Pedidos de flete**: cada rol solo ve lo suyo |
 
 ### Parte F · Cliente: cierre de sesión y extras

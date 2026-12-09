@@ -67,17 +67,33 @@ En ConstructX hay **4 tipos de persona**. Cada una ve cosas distintas.
 
 > 💡 **Atajo:** en la pantalla para entrar hay botones que dicen **Cliente · Admin · Bodega · Residente**. Tócalos y se llenan solos el correo y la contraseña.
 
-### Cómo entrar con cualquier persona
+### Cómo cambiar de cuenta (siempre igual, 4 toques)
 
-1. 👉 Toca **Cuenta** (abajo a la derecha).
-2. 👉 Toca **Ingresar**.
-3. ✏️ En **Correo** escribe el correo de la tabla de arriba.
-4. ✏️ En **Contraseña** escribe `ConstructX123!`
-5. 👉 Toca **Entrar**.
+1. **Salir:** toca **Cuenta** o **Mi cuenta** (el último botón de abajo, a la derecha) → baja hasta el final → **Cerrar sesión** (en rojo). Si nadie había entrado, sáltalo.
+2. **Ir a entrar:** toca **Cuenta** → botón naranja **Ingresar**.
+3. **Elegir la persona:** abajo, en **CUENTAS DE PRUEBA**, toca **Cliente**, **Admin**, **Bodega** o **Residente**. El correo y la contraseña se llenan solos.
+4. **Entrar:** toca **Entrar**.
 
-### Cómo salir
+### ¿Cómo sé con qué cuenta estoy?
 
-👉 Toca **Cuenta** o **Mi cuenta** → **Cerrar sesión**.
+Mira los botones de abajo:
+
+| Botones de abajo | Eres |
+|---|---|
+| Inicio · Catálogo · Carrito · Mi cuenta | Cliente |
+| Fletes · Inventario · Solicitudes · Cuenta | Bodega |
+| Campo · Solicitudes · Cuenta | Residente |
+| Dashboard · Fletes · Reportes · Gestión · Cuenta | Admin |
+
+### Empezar de cero
+
+Si ya hiciste las misiones (precios, stock y pedidos cambiados, o Sofía ya existe):
+
+1. Entra como **Admin**.
+2. **Gestión** → baja hasta el final → **Restablecer datos de demostración** → **Sí, restablecer**.
+3. ✅ "Sesión cerrada · Se restablecieron los datos de demostración". Todas las pantallas abiertas se salen solas y el Cemento vuelve a **$245.00** y **330** bultos.
+
+En tu computadora también puedes usar `npm run db:reset` (con el servidor apagado).
 
 ---
 
@@ -114,8 +130,8 @@ Haz las misiones **en orden**. Cada una dura de 2 a 5 minutos.
 | Paso | 👉 Haz esto | ✏️ Escribe |
 |------|------------|-----------|
 | 1 | Toca **Cuenta** → **Contacto** | — |
-| 2 | Campo **Nombre** | `Laura Prueba` |
-| 3 | Campo **Correo** | `laura@ejemplo.mx` |
+| 2 | Campo **Nombre** | `Sofía Martínez` |
+| 3 | Campo **Correo** | `sofia@ejemplo.mx` |
 | 4 | Campo **Asunto** (toca y elige) | **Cotización por volumen** |
 | 5 | Campo **Mensaje** | `Necesito 2,000 blocks para el lunes` |
 | 6 | Toca **Enviar mensaje** | — |
@@ -135,12 +151,12 @@ Sigue con el carrito de la Misión 1 (3 bultos de cemento).
 | Paso | 👉 Haz esto | ✏️ Escribe |
 |------|------------|-----------|
 | 1 | Toca **Carrito** → **Crear cuenta y continuar** | — |
-| 2 | Campo **Nombre** | `Laura Obra Prueba` |
-| 3 | Campo **Empresa (opcional)** | `Construcciones LP` |
-| 4 | Campo **Correo** | `laura@ejemplo.mx` |
-| 5 | Campo **Teléfono** | `81 5555 0101` |
-| 6 | Campo **Dirección de entrega** | `Calle Roble 123, Col. Centro, Monterrey` |
-| 7 | Campo **Contraseña (mín. 8 caracteres)** | `ObraSegura2026` |
+| 2 | Campo **Nombre** | `Sofía Martínez` |
+| 3 | Campo **Empresa (opcional)** | `Remodelaciones SM` |
+| 4 | Campo **Correo** | `sofia@ejemplo.mx` |
+| 5 | Campo **Teléfono** | `81 4444 2020` |
+| 6 | Campo **Dirección de entrega** | `Av. Las Torres 450, Col. Contry, Monterrey` |
+| 7 | Campo **Contraseña (mín. 8 caracteres)** | `Remodela2026` |
 | 8 | Toca **Crear cuenta** | — |
 
 ✅ Regresas al carrito **con tus 3 bultos** y ahora hay un botón **Confirmar pedido**.
@@ -148,7 +164,7 @@ Sigue con el carrito de la Misión 1 (3 bultos de cemento).
 | Paso | 👉 Haz esto | ✅ Debe pasar |
 |------|------------|---------------|
 | 9 | Toca **Confirmar pedido** | Dice **"¡Listo! Tu flete está en preparación"** y un **Folio** (8 letras y números, por ejemplo `E3EDF151`). Anótalo ✍️ |
-| 10 | Mira la **Ventana B** (bodega) **sin tocar nada** | Aparece solo el aviso **"Nuevo pedido de flete · Laura Obra Prueba · $1,207.05"** 🎉 |
+| 10 | Mira la **Ventana B** (bodega) **sin tocar nada** | Aparece solo el aviso **"Nuevo pedido de flete · Sofía Martínez · $1,207.05"** 🎉 |
 | 11 | En la Ventana A toca **Seguir mi pedido** | Una línea con 3 pasos: **Recibido** ● — En ruta — Entregado |
 
 🧾 **El recibo:** se guarda como archivo en `backend/correos/`. Ábrelo con doble clic y se ve en el navegador.
@@ -160,11 +176,11 @@ Sigue con el carrito de la Misión 1 (3 bultos de cemento).
 | Paso | 👉 Haz esto | ✏️ Escribe |
 |------|------------|-----------|
 | 1 | Ventana A: **Mi cuenta** → **Cerrar sesión** | — |
-| 2 | **Cuenta** → **Ingresar** → **Correo** | `laura@ejemplo.mx` |
+| 2 | **Cuenta** → **Ingresar** → **Correo** | `sofia@ejemplo.mx` |
 | 3 | **Contraseña** (a propósito mal) | `incorrecta` |
 | 4 | Toca **Entrar** | — |
 
-✅ Sale en rojo **"Credenciales inválidas"**. Ahora escribe la correcta, `ObraSegura2026`, y entra.
+✅ Sale en rojo **"Credenciales inválidas"**. Ahora escribe la correcta, `Remodela2026`, y entra.
 
 ---
 
@@ -174,10 +190,10 @@ Sigue con el carrito de la Misión 1 (3 bultos de cemento).
 
 | Paso | 👉 Haz esto | ✅ Debe pasar |
 |------|------------|---------------|
-| 1 | En el pedido de **Laura Obra Prueba** toca **Despachar** | Se abre una ventanita |
+| 1 | En el pedido de **Sofía Martínez** toca **Despachar** | Se abre una ventanita |
 | 2 | Revisa: **Chofer** = `Jorge Ramírez`, **Unidad** = `Torton NL-4521`, **Entrega estimada** = mañana | (Puedes cambiarlos tocando cada uno) |
 | 3 | Toca **Salida a ruta** | El pedido se mueve a la pestañita **"En ruta (1)"** |
-| 4 | Mira la **Ventana A** (Laura) sin tocar nada | Ahora dice **En ruta** y **"Chofer: Jorge Ramírez · Torton NL-4521"** 🚚 |
+| 4 | Mira la **Ventana A** (Sofía) sin tocar nada | Ahora dice **En ruta** y **"Chofer: Jorge Ramírez · Torton NL-4521"** 🚚 |
 | 5 | Ventana B: toca **En ruta (1)** → **Marcar entregado** | Pasa a **Entregados** |
 | 6 | Mira la Ventana A | Dice **Entregado** con la fecha y la hora ✅ |
 
@@ -190,7 +206,7 @@ Sigue con el carrito de la Misión 1 (3 bultos de cemento).
 | Paso | 👉 Haz esto | ✏️ Escribe / ✅ Debe pasar |
 |------|------------|---------------------------|
 | 1 | Mira arriba | ✅ Etiqueta roja **"2 bajo mínimo"**. La **Malla** (38) y el **Polín** (26) dicen **Reordenar** (queda poco) |
-| 2 | Busca el **Cemento** | ✅ Dice **327** (antes había 330; Laura se llevó 3) |
+| 2 | Busca el **Cemento** | ✅ Dice **327** (antes había 330; Sofía se llevó 3) |
 | 3 | Toca **Entrada / Envío** → elige **Entrada de proveedor** | (Llegó un camión del proveedor) |
 | 4 | Campo **Material** | Elige **Malla electrosoldada 6x6 10/10** |
 | 5 | Campo **Cantidad** | ✏️ `20` |
@@ -205,7 +221,7 @@ Sigue con el carrito de la Misión 1 (3 bultos de cemento).
 
 ### 🎯 Misión 7 · Ser residente de obra (¡incluso sin internet!)
 
-Cierra sesión en la **Ventana A** y entra como **Residente** (`residente@constructx.mx`).
+**Con internet**, cambia la **Ventana A** a **Residente** (Cerrar sesión → Cuenta → Ingresar → botón **Residente** → Entrar). Así la app guarda la obra en el teléfono.
 
 ✅ Ves **"Reporte de campo"**, la obra **Torre Residencial Norte**, la fase **Cimentación** y la tarea **Cimientos**, con 3 materiales y barritas de colores.
 
@@ -217,8 +233,11 @@ Cierra sesión en la **Ventana A** y entra como **Residente** (`residente@constr
 |------|------------|---------------------------|
 | 1 | En la cajita de **Varilla corrugada 3/8"** | ✏️ `40` |
 | 2 | Mira | ✅ La barra sube a **30.0 %** y sale un aviso rojo: **"2 material(es) superarían el avance + 5 %…"** (se está usando más material del que avanzó la obra) |
-| 3 | Toca **Enviar reporte** | ✅ **"Guardado sin conexión"** y un **1** rojo en **Cuenta**. ¡Se guardó en el teléfono! |
-| 4 | **Regresa el internet** (quita modo avión / elige **No throttling**) | ✅ En unos segundos, en **Cuenta** dice **"Todo sincronizado"** (o toca **Sincronizar**) |
+| 3 | Toca **Enviar reporte** | ✅ **"Guardado sin conexión"**, un **1** rojo en **Cuenta** y arriba una franja amarilla: **"Sin señal… 1 registro(s) esperando señal"** |
+| 3b | Sin internet, **cierra la app por completo** y vuelve a abrirla desde su ícono | ✅ Abre normal (ya no sale "Se perdió la conexión"): la obra y la franja amarilla siguen ahí |
+| 4 | **Regresa el internet** (quita modo avión / elige **No throttling**) | ✅ En unos segundos la franja se va sola y en **Cuenta** dice **"Todo sincronizado"**. El reporte llega **una sola vez** |
+
+> Si sin internet sale "No hay conexión": abre la app una vez **con** internet y espera 10 segundos (ahí se guarda en el teléfono). Si la agregaste a la pantalla de inicio antes de esta versión, bórrala y agrégala otra vez.
 
 **Ahora pide material a la bodega:**
 
@@ -257,7 +276,7 @@ En la **Ventana B**: **Cuenta** → **Cerrar sesión** → entra como **Admin** 
 | 7 | Toca **Nuevo producto** | ✏️ **SKU** `CLA-4` · **Nombre** `Clavo para madera 4"` · **Categoría** *Madera y cimbra* · **Unidad** `kg` · **Precio (MXN)** `38` · **URL de foto** (déjalo vacío) → **Crear** |
 | 8 | **Gestión** → **Usuarios** → pestaña **Clientes** → en **María Garza** toca **Desactivar** | ✅ María queda en gris y **ya no puede entrar**. Toca **Reactivar** para devolverle el acceso |
 | 9 | Toca el botón **Empleado** | ✏️ **Nombre** `Pedro Almacén` · **Correo** `pedro@constructx.mx` · **Rol** *Bodeguero* · **Contraseña inicial** `Bodega2026!` → **Crear cuenta** |
-| 10 | **Gestión** → **Mensajes de contacto** | ✅ Está el mensaje de **Laura Prueba** (Misión 2). Toca **Marcar como leído** |
+| 10 | **Gestión** → **Mensajes de contacto** | ✅ Está el mensaje de **Sofía Martínez** (Misión 2). Toca **Marcar como leído** |
 
 **Bonus:** sal y entra como `pedro@constructx.mx` con `Bodega2026!` ✅ Ve **solo** lo de bodega.
 
@@ -310,5 +329,7 @@ npm start
 | Dice **"Reconectando…"** en vez de **"En vivo"** | Espera unos segundos. Si sigue, revisa que la Ventana 1 siga encendida |
 | No se ven las fotos | Las fotos vienen de internet. Sin internet se ve un dibujito en su lugar |
 | **"Credenciales inválidas"** | Revisa el correo y la contraseña: `ConstructX123!` lleva mayúsculas y el **!** |
-| Un botón no responde | Espera a que desaparezca el aviso de abajo, o desliza la pantalla hacia arriba |
+| Un botón no responde | Desliza el aviso negro de abajo hacia un lado para quitarlo, o sube la pantalla |
+| **"El email ya está registrado"** al crear a Sofía | Sofía quedó de una prueba anterior: haz **Empezar de cero** (Parte 2) y repite desde la misión 1 |
+| **"Se restablecieron los datos de demostración"** | Alguien tocó Restablecer. Vuelve a entrar con un botón de cuenta de prueba |
 | Algo raro y no sabes qué | Cierra sesión, vuelve a entrar. Si sigue: Ctrl + C en las dos ventanas y repite la Parte 1 |

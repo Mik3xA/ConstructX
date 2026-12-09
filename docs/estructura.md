@@ -45,7 +45,7 @@ constructx/
 │   ├── test/                 # unit/, widget/ (app completa con backend simulado), integracion/ (backend real)
 │   ├── assets/               # materiales/ (ilustración de cada producto) y banners/ (inicio y categorías)
 │   ├── tool/                 # test_integracion.sh, test_recorrido_web.sh, netlify_build.sh e ilustraciones/ (genera los PNG)
-│   ├── web/                  # index.html (PWA, pantalla de carga, espacio para el sello de Netlify), flutter_bootstrap.js, manifest, íconos y guia.html
+│   ├── web/                  # index.html (PWA, pantalla de carga, espacio para el sello de Netlify), flutter_bootstrap.js, sw.js (service worker: abre la app sin internet), manifest, íconos y guia.html
 │   └── pubspec.yaml
 │
 ├── e2e/                      # Pruebas end-to-end con Playwright (levantan backend + frontend)
@@ -82,6 +82,7 @@ constructx/
 | `src/servicios/pedidos.service.js` | **Motor de pedidos** transaccional (stock, totales, flete, eventos, recibo). |
 | `src/servicios/socket.service.js` | Socket.io con autenticación JWT y salas por rol/usuario. |
 | `src/servicios/email.service.js` | Nodemailer (SMTP real o archivo `.html` en desarrollo). |
+| `src/servicios/demo.service.js` | Restablece los datos de demostración (vacía tablas y vuelve a sembrar). |
 | `src/servicios/plantillas/recibo.html.js` | HTML del recibo (estilos en línea, apto para clientes de correo). |
 | `src/servicios/alertas.service.js` | Algoritmo auditor (Consumo vs. Avance). |
 | `src/servicios/movimientos.service.js` | Libro de movimientos e inventario de obra. |
